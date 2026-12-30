@@ -11,7 +11,7 @@ DSH Lite 通过独立的本地网关接入四机 32 卡 Ascend 910B 上的 DeepS
 | SINGULARITY 黑洞观测 | WebGL2 交互、调参、缩放、旋转、沉浸和重置 | 在硬件加速的 Edge 中独立预览 |
 | 星渊协议 ASTRA ABYSS | 武器选择、战斗、升级、结算、存档和分辨率适配等 33/33 项检查通过 | 核对开发智能体生成的浏览器测试结果，含脚本设置的场景，未独立完整通关 |
 
-[检查项和进度采样](../benchmark/data/agent-samples.json) 保留游戏的 33 项记录。公开复核检查条目和通过标记，不启动作品。仓库不附带 DSH 安装包、外部网关、作品源码或用户对话。
+[检查项和进度采样](../benchmark/data/agent-samples.json) 保留游戏的 33 项记录。离线复算只检查记录。要运行作品，见[四个项目的源码与启动说明](../examples/coding-agent/)。星渊协议保留 DeepSeek 交付的桌面版，[在线试玩](https://abyss.ruali.cn/)另含 Codex 后续移动端适配。
 
 ## 实机截图
 

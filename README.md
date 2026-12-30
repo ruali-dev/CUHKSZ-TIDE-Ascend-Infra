@@ -54,20 +54,20 @@
 
 ## Coding Agent 实战
 
-DSH Lite 通过本地网关执行多轮工具调用与并发编程任务。约三小时内交付四个项目，最大单次输入 **451,891 token**。下图来自实机验收记录。
+DSH Lite 通过本地网关执行多轮工具调用与并发编程任务。约三小时内交付四个项目，最大单次输入 **451,891 token**。下图来自实机验收记录。[本地运行四个作品](examples/coding-agent/) · 星渊协议源码为 DeepSeek 桌面原版，在线版另含 Codex 后续移动端适配。
 
 <table>
 <tr>
-<th width="50%">SINGULARITY<br>黑洞模拟</th>
-<th width="50%">星渊协议<br>肉鸽射击 · <a href="https://abyss.ruali.cn/">在线试玩</a></th>
+<th width="50%">SINGULARITY<br>黑洞模拟<br><a href="examples/coding-agent/singularity/">查看源码</a></th>
+<th width="50%">星渊协议<br>肉鸽射击<br><a href="examples/coding-agent/astra-abyss/">查看源码</a> · <a href="https://abyss.ruali.cn/">在线试玩</a></th>
 </tr>
 <tr>
 <td align="center"><a href="docs/assets/agent/singularity.png"><img alt="黑洞、吸积盘与实时参数面板" src="docs/assets/agent/singularity.png" width="100%"></a></td>
 <td align="center"><a href="docs/assets/agent/astra-abyss.png"><img alt="星渊协议的武器选择界面" src="docs/assets/agent/astra-abyss.png" width="100%"></a></td>
 </tr>
 <tr>
-<th>NEON BEATS<br>电子鼓机</th>
-<th>寻路实验室<br>算法可视化</th>
+<th>NEON BEATS<br>电子鼓机<br><a href="examples/coding-agent/neon-beats/">查看源码</a></th>
+<th>寻路实验室<br>算法可视化<br><a href="examples/coding-agent/pathfinder/">查看源码</a></th>
 </tr>
 <tr>
 <td align="center"><a href="docs/assets/agent/neon-beats.png"><img alt="电子鼓机的 16 步音序器和频谱" src="docs/assets/agent/neon-beats.png" width="100%"></a></td>
@@ -131,4 +131,4 @@ python tools/preflight.py v12-k5
 
 我负责制定技术目标、设计实验，在实测中发现异常并决定技术路线，同时负责算力调度、多 Agent 协调和最终验收。GPT 与 Codex 参与方案讨论、源码分析、实现和测试。
 
-自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据及独立应用工程不随库分发。
+除另有标注外，自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据、DSH Lite 和独立网关不随库分发。

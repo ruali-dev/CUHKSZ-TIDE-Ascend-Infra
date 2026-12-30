@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030407" />
+    <meta
+      name="description"
+      content="SINGULARITY — 一个实时求解史瓦西测地线的交互式 3D 黑洞模拟，呈现引力透镜、吸积盘、光子环与动态粒子流。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>SINGULARITY — Event Horizon Observatory</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="交互式黑洞模拟画面。拖拽旋转视角，滚轮缩放。"></canvas>
+
+      <div class="shade" aria-hidden="true"></div>
+
+      <div class="frame" id="ui-frame">
+        <header class="topbar">
+          <a class="brand" href="#" id="brand-link" aria-label="SINGULARITY 首页">
+            <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-orbit" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffd3a8" />
+                  <stop offset="0.5" stop-color="#ff8b49" />
+                  <stop offset="1" stop-color="#8b3b1e" />
+                </linearGradient>
+              </defs>
+              <circle cx="20" cy="20" r="12.2" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.7" />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="17"
+                ry="5.6"
+                fill="none"
+                stroke="url(#brand-orbit)"
+                stroke-width="1.4"
+                transform="rotate(-27 20 20)"
+              />
+              <circle cx="20" cy="20" r="5.2" fill="#020304" stroke="rgba(255,178,116,0.75)" stroke-width="0.9" />
+              <circle cx="20" cy="20" r="1.7" fill="#ffb27a" />
+            </svg>
+            <span class="brand__type">
+              <span class="brand__name">SINGULARITY</span>
+              <span class="brand__sub">EVENT HORIZON OBSERVATORY</span>
+            </span>
+          </a>
+
+          <div class="topmeta" aria-label="观测状态">
+            <span class="status"><i aria-hidden="true"></i>实时演化 <b>LIVE</b></span>
+            <span class="topmeta__divider" aria-hidden="true"></span>
+            <span class="coord">SGR A* · 4.3 MLY</span>
+          </div>
+
+          <div class="topactions">
+            <button class="ghost-btn" id="reset-view" type="button" title="重置视角 (R)" aria-label="重置视角">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4.3 7.2A6.2 6.2 0 1 1 3.9 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M3.6 3.6v3.8h3.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>重置</span>
+            </button>
+            <button class="immerse-btn" id="toggle-ui" type="button" aria-label="进入沉浸模式，隐藏界面" aria-pressed="false">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="10" cy="10" r="1.4" fill="currentColor" />
+              </svg>
+              <span>沉浸模式</span>
+              <kbd>H</kbd>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero" aria-labelledby="hero-title">
+          <p class="eyebrow reveal" style="--d: 0.05s"><i aria-hidden="true"></i>观察日志 01 <span>/</span> SAGITTARIUS A*</p>
+          <h1 id="hero-title" class="reveal" style="--d: 0.12s">
+            <span>At the edge of</span>
+            <em>everything.</em>
+          </h1>
+          <p class="hero__copy reveal" style="--d: 0.2s">在时空的褶皱里，光也有自己的归途。实时求解史瓦西测地线，凝视引力最深处。</p>
+
+          <dl class="readout reveal" style="--d: 0.28s" aria-label="实时观测读数">
+            <div>
+              <dt>事件视界半径 <span>R<sub>s</sub></span></dt>
+              <dd id="readout-rs">2.95 ×10⁶ km</dd>
+            </div>
+            <div>
+              <dt>观测距离 <span>DISTANCE</span></dt>
+              <dd id="readout-dist">16.2 R<sub>s</sub></dd>
+            </div>
+            <div>
+              <dt>帧率 <span>FRAME RATE</span></dt>
+              <dd id="readout-fps">— FPS</dd>
+            </div>
+          </dl>
+        </section>
+
+        <aside class="panel reveal" style="--d: 0.36s" aria-labelledby="panel-title">
+          <div class="panel__glow" aria-hidden="true"></div>
+          <div class="panel__head">
+            <div>
+              <h2 id="panel-title">观测参数</h2>
+              <p>OBSERVATION PARAMETERS</p>
+            </div>
+            <button class="icon-btn" id="reset-params" type="button" aria-label="恢复默认参数（不重置视角）" title="恢复默认参数">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4.6 6.6A6.4 6.4 0 1 1 3.9 11.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M4 3.6v3.5h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="controls" id="controls-list"></div>
+
+          <div class="panel__foot">
+            <button class="switch" id="auto-orbit" type="button" role="switch" aria-checked="true" title="自动巡航视角">
+              <span class="switch__dot" aria-hidden="true"></span>
+              <span>自动巡航 <small>AUTO ORBIT</small></span>
+            </button>
+            <span class="panel__tip">拖动旋转 · 滚轮缩放</span>
+          </div>
+        </aside>
+
+        <div class="hint" aria-hidden="true">
+          <span>DRAG TO ORBIT</span><i></i><span>SCROLL TO ZOOM</span><i></i><span>PRESS H TO IMMERSE</span>
+        </div>
+
+        <div class="corner corner--tl" aria-hidden="true"></div>
+        <div class="corner corner--tr" aria-hidden="true"></div>
+        <div class="corner corner--bl" aria-hidden="true"></div>
+        <div class="corner corner--br" aria-hidden="true"></div>
+      </div>
+
+      <div class="immersion-toast" id="immersion-toast" role="status" aria-live="polite">
+        <span class="immersion-toast__dot" aria-hidden="true"></span>
+        <span>沉浸模式</span>
+        <i></i>
+        <span>按 <kbd>H</kbd> / <kbd>Esc</kbd> 退出 · 轻点此处返回</span>
+      </div>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <svg class="loader__orbit" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,0.08)" />
+            <circle cx="60" cy="60" r="31" fill="none" stroke="rgba(255,180,118,0.28)" stroke-dasharray="2 9" />
+            <ellipse cx="60" cy="60" rx="54" ry="17" fill="none" stroke="url(#loader-grad)" stroke-width="2" transform="rotate(-24 60 60)" />
+            <circle cx="60" cy="60" r="18" fill="#000" stroke="rgba(255,185,130,0.65)" />
+            <defs>
+              <linearGradient id="loader-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd8b0" />
+                <stop offset="0.55" stop-color="#ff8540" />
+                <stop offset="1" stop-color="rgba(255,100,40,0)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="loader__brand">SINGULARITY</div>
+          <div class="loader__meta">
+            <span>CALIBRATING SPACETIME</span>
+            <span id="loader-pct">00</span>
+          </div>
+          <div class="loader__bar"><i id="loader-fill"></i></div>
+        </div>
+      </div>
+
+      <div class="fatal" id="fatal" hidden>
+        <div>
+          <p class="eyebrow"><i></i>WEBGL UNAVAILABLE</p>
+          <h2>无法启动模拟</h2>
+          <p>当前浏览器或设备未启用 WebGL 2。请尝试使用最新版 Chrome、Edge 或 Firefox，并确认硬件加速已开启。</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

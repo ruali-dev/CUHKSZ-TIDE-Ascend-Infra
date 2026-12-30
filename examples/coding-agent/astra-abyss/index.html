@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星渊协议 // ASTRA ABYSS</title>
+<meta name="description" content="星渊协议 ASTRA ABYSS — 原创 2D 肉鸽太空射击游戏。驾驶先锋机体，深入星区 7G，击溃三位星渊主宰。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23050b1e'/%3E%3Cpath d='M32 7l7 18 18 7-18 7-7 18-7-18-18-7 18-7z' fill='%2354e2ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/data.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/game.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     INLINE SVG ICON SPRITE (all UI art is inline SVG / canvas / CSS)
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
+  <!-- weapons / weapon-route upgrades -->
+  <symbol id="ic-pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.6-7 4 14 2.4-7H22"/></symbol>
+  <symbol id="ic-scatter" viewBox="0 0 24 24"><path d="M5 20V5M5 20l7-15M5 20l14-8"/><circle cx="5" cy="5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.2" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-rail" viewBox="0 0 24 24"><path d="M3 21L21 3"/><path d="M13.5 3H21v7.5"/><path d="M3 21l1.6-5.4M3 21l5.4-1.6"/><path d="M8.5 9.5l6 6"/></symbol>
+  <symbol id="ic-arc" viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12l1-9z"/></symbol>
+  <symbol id="ic-swarm" viewBox="0 0 24 24"><path d="M12 2c2.2 2.6 3 5.8 2.6 9.6H9.4C9 7.8 9.8 4.6 12 2z"/><path d="M9.4 11.6L6.6 14.4l3-.5M14.6 11.6l2.8 2.8-3-.5"/><path d="M12 15v5M9.5 20.5L12 18l2.5 2.5"/><path d="M4.5 7.5l1.8 3.2M19.5 7.5l-1.8 3.2"/></symbol>
+  <!-- general upgrade icons -->
+  <symbol id="ic-damage" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-rate" viewBox="0 0 24 24"><path d="M3 7h9M3 12h7M3 17h9"/><path d="M13 8l4 4-4 4"/><path d="M19 5v14"/></symbol>
+  <symbol id="ic-armor" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.7-7 9.6-4.1-1.9-7-5.2-7-9.6V5.6L12 3z"/><path d="M12 7.5v8.5M8.4 11h7.2"/></symbol>
+  <symbol id="ic-speed" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></symbol>
+  <symbol id="ic-magnet" viewBox="0 0 24 24"><path d="M5 4v8a7 7 0 0014 0V4h-4v8a3 3 0 01-6 0V4z"/><path d="M5 8h4M15 8h4"/></symbol>
+  <symbol id="ic-dash" viewBox="0 0 24 24"><path d="M3 12h11M10 7l5 5-5 5M18 5l4 7-4 7"/></symbol>
+  <symbol id="ic-size" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/></symbol>
+  <symbol id="ic-crit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-critdmg" viewBox="0 0 24 24"><path d="M12 2l2.2 5.2L20 8l-4.4 3.8L17 18l-5-3.2L7 18l1.4-6.2L4 8l5.8-.8z"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.7-7 9.6-4.1-1.9-7-5.2-7-9.6V5.6L12 3z"/><path d="M8.8 12l2.3 2.3 4.2-4.6"/></symbol>
+  <symbol id="ic-heal" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="ic-xp" viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+  <symbol id="ic-execute" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+  <symbol id="ic-drone" viewBox="0 0 24 24"><rect x="9" y="9" width="6" height="6" rx="1.5"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M7.5 9L6 7M16.5 9L18 7M7.5 15L6 17M16.5 15L18 17"/></symbol>
+  <symbol id="ic-nova" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.4"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></symbol>
+  <symbol id="ic-berserk" viewBox="0 0 24 24"><path d="M12 2c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-1.8 1-3.2 2-4.2 0 1.6.8 2.6 1.8 3 0-3 .4-6 1.2-8.8z"/><path d="M12 13.5c1.2 1.3 1.6 2.4 1.2 3.7"/></symbol>
+  <symbol id="ic-glass" viewBox="0 0 24 24"><path d="M12 3l8 15H4z"/><path d="M12 8l2.5 4-2.5 2.5L10 12z"/></symbol>
+  <!-- UI icons -->
+  <symbol id="ic-sfx" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19.2 6a8.6 8.6 0 010 12"/></symbol>
+  <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="ic-restart" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4v1.5a3 3 0 003 3M17 6h3v1.5a3 3 0 01-3 3"/><path d="M12 14v4M9 21h6M9.5 18h5v3h-5z"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ic-wave" viewBox="0 0 24 24"><path d="M2 12c3-5.5 6-5.5 9 0s6 5.5 9 0"/><path d="M2 17.5c3-3.5 6-3.5 9 0s6 3.5 9 0" opacity=".45"/></symbol>
+  <symbol id="ic-skull" viewBox="0 0 24 24"><path d="M12 3a7 7 0 00-7 7c0 2.4 1.2 4 3 5v3h8v-3c1.8-1 3-2.6 3-5a7 7 0 00-7-7z"/><circle cx="9" cy="11" r="1.5" fill="currentColor" stroke="none"/><circle cx="15" cy="11" r="1.5" fill="currentColor" stroke="none"/><path d="M10.5 19v2.5M13.5 19v2.5"/></symbol>
+  <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.8L21 9.6l-4.6 4.3 1.2 6.1L12 17l-5.6 3 1.2-6.1L3 9.6l6.4-.8z"/></symbol>
+  <symbol id="ic-exchange" viewBox="0 0 24 24"><path d="M4 8h14l-3.2-3.2M20 16H6l3.2 3.2"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+</svg>
+
+<!-- ============================================================
+     STAGE — fixed 1600 x 900 logical pixels, scaled by main.js
+     ============================================================ -->
+<div id="stage" class="state-menu" aria-label="星渊协议 ASTRA ABYSS">
+  <canvas id="game-canvas" width="1600" height="900" aria-label="作战视图">你的浏览器不支持 Canvas。</canvas>
+
+  <!-- combat feedback overlays (driven by snapshot) -->
+  <div class="fx-layer fx-low" id="fx-low" aria-hidden="true"></div>
+  <div class="fx-layer fx-hurt" id="fx-hurt" aria-hidden="true"></div>
+  <div class="fx-layer fx-scan" id="fx-scan" aria-hidden="true"></div>
+  <div class="fx-layer fx-grain" id="fx-grain" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       START MENU
+       ============================================================ -->
+  <section id="menu" class="layer menu-layer" aria-label="主菜单">
+    <header class="menu-top">
+      <div class="brand-line">
+        <svg class="ic brand-glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-xp"/></svg>
+        <span class="brand-name">星渊协议</span>
+        <span class="brand-slash">//</span>
+        <span class="brand-en">ASTRA ABYSS</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn audio-btn" type="button" data-toggle="sfx" aria-pressed="true" title="音效开关 SFX">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sfx"/></svg>
+          <span class="ib-tag">SFX</span>
+        </button>
+        <button class="icon-btn audio-btn" type="button" data-toggle="music" aria-pressed="true" title="音乐开关 BGM">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-music"/></svg>
+          <span class="ib-tag">BGM</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-main">
+      <div class="menu-eyebrow">
+        <span class="ey-num">07</span>
+        <span class="ey-bar"></span>
+        <span class="ey-cn">深空作战协议</span>
+        <span class="ey-slash">//</span>
+        <span class="ey-en">SECTOR 7G</span>
+      </div>
+
+      <h1 class="hero-title" aria-label="星渊协议">
+        <span class="ht-glow" aria-hidden="true">星渊协议</span>
+        <span class="ht-ghost ht-ghost-a" aria-hidden="true">星渊协议</span>
+        <span class="ht-ghost ht-ghost-b" aria-hidden="true">星渊协议</span>
+        <span class="ht-main">星渊协议</span>
+      </h1>
+
+      <div class="hero-en" aria-hidden="true">
+        <span class="he-line"></span>
+        <span class="he-word">ASTRA ABYSS</span>
+        <span class="he-line he-line-r"></span>
+        <span class="he-idx">Nº 07 / ORIGINAL BUILD</span>
+      </div>
+
+      <p class="hero-pitch">
+        星区 7G 的封锁线已经失守，你是最后一台觉醒的先锋机体。<br>
+        穿过灵能风暴，击溃三位星渊主宰，夺回通往群星深处的坐标。
+      </p>
+
+      <div class="menu-actions">
+        <button class="btn btn-primary btn-start" id="btn-start" type="button" data-action="start">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="bs-body">
+            <span class="bs-main">开始作战</span>
+            <span class="bs-sub">INITIATE SORTIE <i>//</i> <b id="start-sub-weapon">脉冲加农炮</b></span>
+          </span>
+          <span class="bs-key"><kbd>ENTER</kbd></span>
+        </button>
+        <button class="btn btn-ghost btn-howto" id="btn-howto" type="button" data-action="howto">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-info"/></svg>
+          <span class="bg-body"><span class="bg-main">操作指南</span><span class="bg-sub">HOW TO PLAY</span></span>
+        </button>
+      </div>
+
+      <div class="record-panel">
+        <div class="rp-head">
+          <span class="rp-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-trophy"/></svg> 作战档案 <em>//</em> CAREER RECORD</span>
+          <span class="rp-tag" id="menu-record-tag">STANDBY</span>
+        </div>
+        <div class="rp-grid">
+          <div class="rp-cell rp-cell-main">
+            <span class="rp-k">最高得分 <em>HIGH SCORE</em></span>
+            <span class="rp-v rp-v-gold" id="menu-highscore">0</span>
+          </div>
+          <div class="rp-cell">
+            <span class="rp-k">最远波次 <em>BEST WAVE</em></span>
+            <span class="rp-v" id="menu-bestwave">00</span>
+          </div>
+          <div class="rp-cell">
+            <span class="rp-k">出击次数 <em>SORTIES</em></span>
+            <span class="rp-v" id="menu-runs">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-side-mark" aria-hidden="true">
+      <span>VANGUARD PROTOCOL</span><i></i><span>07G / DEEP SPACE</span>
+    </div>
+
+    <div class="menu-spec" aria-hidden="true">
+      <div class="ms-row"><span class="ms-k">ACTIVE FRAME</span><span class="ms-v">VANGUARD-07</span></div>
+      <div class="ms-row"><span class="ms-k">ARMAMENT</span><span class="ms-v" id="menu-spec-weapon">PULSE CANNON</span></div>
+      <div class="ms-row"><span class="ms-k">STATUS</span><span class="ms-v ms-live"><i></i>STANDBY</span></div>
+    </div>
+
+    <div class="loadout-dock" id="loadout-dock">
+      <div class="dock-head">
+        <div class="dock-title">
+          <span class="dock-bar"></span>
+          <span class="dock-cn">选择初始武装</span>
+          <span class="dock-en">// LOADOUT</span>
+          <span class="dock-count" id="dock-count">01 / 05</span>
+        </div>
+        <div class="dock-controls">
+          <span><kbd>1</kbd>–<kbd>5</kbd> 选择</span>
+          <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 切换</span>
+          <span><kbd>ENTER</kbd> 出击</span>
+        </div>
+      </div>
+      <div class="weapon-cards" id="weapon-cards" role="group" aria-label="初始武装选择"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW-TO MODAL
+       ============================================================ -->
+  <div id="howto" class="layer modal-layer hidden" role="dialog" aria-modal="true" aria-label="操作指南">
+    <div class="howto-panel">
+      <div class="howto-head">
+        <div>
+          <div class="eyebrow"><span class="ey-line"></span> 操作指南 <em>//</em> HOW TO PLAY</div>
+          <h2 class="howto-title">先锋机体 · 作战手册</h2>
+        </div>
+        <button class="icon-btn howto-x" type="button" data-action="close-howto" title="关闭 Close" aria-label="关闭操作指南">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-close"/></svg>
+        </button>
+      </div>
+
+      <div class="howto-controls">
+        <div class="ctl-card">
+          <div class="ctl-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span class="ctl-or">/</span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></div>
+          <div class="ctl-txt"><span class="ctl-cn">移动</span><span class="ctl-en">MOVEMENT</span><span class="ctl-desc">推进器四向机动，保持弹幕间隙。</span></div>
+        </div>
+        <div class="ctl-card">
+          <div class="ctl-keys"><kbd class="kbd-wide">鼠标</kbd><span class="ctl-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-target"/></svg></span></div>
+          <div class="ctl-txt"><span class="ctl-cn">瞄准</span><span class="ctl-en">AIMING</span><span class="ctl-desc">炮口实时跟随准星方向。</span></div>
+        </div>
+        <div class="ctl-card">
+          <div class="ctl-keys"><kbd class="kbd-mouse">左键</kbd><span class="ctl-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-damage"/></svg></span></div>
+          <div class="ctl-txt"><span class="ctl-cn">持续射击</span><span class="ctl-en">FIRE</span><span class="ctl-desc">按住鼠标左键，武器自动连射。</span></div>
+        </div>
+        <div class="ctl-card ctl-card-accent">
+          <div class="ctl-keys"><kbd class="kbd-space">SPACE</kbd><span class="ctl-icon"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-dash"/></svg></span></div>
+          <div class="ctl-txt"><span class="ctl-cn">相位冲刺</span><span class="ctl-en">PHASE DASH</span><span class="ctl-desc">短暂无敌并穿越弹幕，带无敌帧。</span></div>
+        </div>
+        <div class="ctl-card">
+          <div class="ctl-keys"><kbd>ESC</kbd><span class="ctl-or">/</span><kbd>P</kbd></div>
+          <div class="ctl-txt"><span class="ctl-cn">暂停</span><span class="ctl-en">PAUSE</span><span class="ctl-desc">冻结战场，查看当前强化与配装。</span></div>
+        </div>
+        <div class="ctl-card">
+          <div class="ctl-keys"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></div>
+          <div class="ctl-txt"><span class="ctl-cn">选择强化</span><span class="ctl-en">LEVEL UP</span><span class="ctl-desc">升级时从三张卡牌中择一装载。</span></div>
+        </div>
+      </div>
+
+      <div class="howto-tips">
+        <div class="tip">
+          <span class="tip-n">01</span>
+          <div><div class="tip-t">保持机动 <em>KEEP MOVING</em></div><p>停止移动的瞬间最容易被弹幕锁定。用相位冲刺穿过密集弹幕，而不是硬抗。</p></div>
+        </div>
+        <div class="tip">
+          <span class="tip-n">02</span>
+          <div><div class="tip-t">专精路线 <em>BUILD SYNERGY</em></div><p>专属强化只出现在当前武装的卡池中。叠加同类模块，尽快把核心伤害乘上去。</p></div>
+        </div>
+        <div class="tip">
+          <span class="tip-n">03</span>
+          <div><div class="tip-t">连杀倍率 <em>COMBO MULTIPLIER</em></div><p>连续击杀提升得分倍率，也会抬高首领击破奖励。别让连杀计时归零。</p></div>
+        </div>
+      </div>
+
+      <div class="howto-foot">
+        <span class="hf-hint"><kbd>ESC</kbd> / 点击空白处关闭</span>
+        <button class="btn btn-ghost btn-sm" type="button" data-action="close-howto">
+          <span class="bg-body"><span class="bg-main">返回主菜单</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HUD
+       ============================================================ -->
+  <div id="hud" class="layer hud-layer hidden" aria-label="作战界面">
+    <!-- full-width XP bar -->
+    <div class="xp-bar" aria-hidden="true">
+      <div class="xp-fill" id="hud-xp-fill"></div>
+      <div class="xp-ticks"></div>
+    </div>
+
+    <!-- top-left: hull / shield / wave -->
+    <div class="hud-left">
+      <div class="hud-panel hull-panel">
+        <div class="hud-row hull-row">
+          <span class="hud-label">HULL <em>装甲</em></span>
+          <span class="hud-val" id="hud-hull-text">100 / 100</span>
+        </div>
+        <div class="bar hull-bar"><i id="hud-hull-fill"></i><span class="bar-segs"></span></div>
+        <div class="hud-row shield-row hidden" id="hud-shield-row">
+          <span class="hud-label shield-label">SHIELD <em>护盾</em></span>
+          <span class="hud-val shield-val" id="hud-shield-text">0 / 0</span>
+        </div>
+        <div class="bar shield-bar hidden" id="hud-shield-bar"><i id="hud-shield-fill"></i></div>
+        <div class="hud-sub">
+          <span class="hs-wave">WAVE <b id="hud-wave">01</b></span>
+          <span class="hs-sep">·</span>
+          <span class="hs-time" id="hud-time">00:00</span>
+          <span class="hs-sep">·</span>
+          <span class="hs-kills">击杀 <b id="hud-kills">0</b></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- top-center: boss HUD or wave chip -->
+    <div class="hud-center">
+      <div id="hud-boss" class="boss-hud hidden">
+        <div class="boss-top">
+          <span class="boss-kicker"><i class="boss-dot"></i> BOSS <em>//</em> 首领目标</span>
+          <span class="boss-phase-label" id="hud-boss-phase-label">PHASE I</span>
+        </div>
+        <div class="boss-name-row">
+          <svg class="ic boss-skull" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-skull"/></svg>
+          <span class="boss-name" id="hud-boss-name">棱镜监视者</span>
+          <span class="boss-en" id="hud-boss-en">PRISM WARDEN</span>
+        </div>
+        <div class="boss-bar">
+          <i id="hud-boss-fill"></i>
+          <span class="boss-segs"></span>
+          <span class="boss-mark boss-mark-66"></span>
+          <span class="boss-mark boss-mark-33"></span>
+        </div>
+        <div class="boss-bottom">
+          <span class="boss-phase-name" id="hud-boss-phase-name">折射扇面</span>
+          <span class="boss-pips" id="hud-boss-pips"><i></i><i></i><i></i></span>
+          <span class="boss-hp" id="hud-boss-hp">0 / 0</span>
+        </div>
+      </div>
+
+      <div id="hud-wavechip" class="wavechip">
+        <span class="wavechip-diamond"></span>
+        <span class="wavechip-t">WAVE <b id="hud-chip-wave">01</b></span>
+        <span class="wavechip-s" id="hud-chip-sub">SECTOR 7G · 作战中</span>
+      </div>
+    </div>
+
+    <!-- top-right: score + buttons -->
+    <div class="hud-right">
+      <div class="score-box">
+        <span class="score-label">SCORE <em>// 得分</em></span>
+        <span class="score-val" id="hud-score">0</span>
+        <span class="score-best">BEST <b id="hud-best">0</b></span>
+      </div>
+      <div class="hud-btns">
+        <button class="icon-btn hud-icon-btn" type="button" data-toggle="music" aria-pressed="true" title="音乐开关 BGM" aria-label="音乐开关">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-music"/></svg>
+        </button>
+        <button class="icon-btn hud-icon-btn" type="button" data-action="pause" title="暂停 Pause (Esc / P)" aria-label="暂停">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-pause"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- bottom-left: weapon module -->
+    <div class="hud-bl">
+      <div class="hud-panel weapon-hud" id="hud-weapon">
+        <div class="wh-top">
+          <span class="wh-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use id="hud-weapon-icon" href="#ic-pulse"/></svg></span>
+          <span class="wh-txt">
+            <span class="wh-name-row">
+              <span class="wh-name" id="hud-weapon-name">脉冲加农炮</span>
+              <span class="wh-role" id="hud-weapon-role">均衡 · 连射</span>
+            </span>
+            <span class="wh-en" id="hud-weapon-en">PULSE CANNON</span>
+          </span>
+          <span class="wh-lv"><span class="wh-lv-k">LV.</span><b id="hud-level">01</b></span>
+        </div>
+        <div class="wh-bottom">
+          <span class="wh-mod">改装 <b id="hud-modlevel">Lv.0</b></span>
+          <span class="wh-chips">
+            <span class="stat-chip">伤害 <b id="hud-stat-dmg">×1.00</b></span>
+            <span class="stat-chip">射速 <b id="hud-stat-rate">×1.00</b></span>
+            <span class="stat-chip">暴击 <b id="hud-stat-crit">6%</b></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom-right: combo + dash -->
+    <div class="hud-br">
+      <div id="hud-combo-badge" class="combo-badge hidden">
+        <span class="cb-x">×<b id="hud-combo">2</b></span>
+        <span class="cb-txt">
+          <span class="cb-cn">连杀 <em>COMBO</em></span>
+          <span class="cb-mult">得分倍率 <b id="hud-combo-mult">×1.0</b></span>
+        </span>
+      </div>
+      <div class="hud-panel dash-hud" id="hud-dash">
+        <div class="dash-ring">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="dr-bg" cx="32" cy="32" r="27"></circle>
+            <circle class="dr-fg" id="hud-dash-ring" cx="32" cy="32" r="27" transform="rotate(-90 32 32)"></circle>
+          </svg>
+          <svg class="ic dash-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-dash"/></svg>
+        </div>
+        <div class="dash-txt">
+          <span class="dash-kicker"><kbd>SPACE</kbd> 相位冲刺</span>
+          <span class="dash-state" id="hud-dash-state">READY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       TRANSIENT COMBAT BANNERS (pointer-events:none)
+       ============================================================ -->
+  <div id="wave-banner" class="fx-banner wave-banner" aria-hidden="true"></div>
+  <div id="wave-toast" class="fx-banner wave-toast" aria-hidden="true"></div>
+
+  <div id="boss-intro" class="fx-layer boss-intro" aria-hidden="true">
+    <div class="bi-band">
+      <div class="bi-tape bi-tape-top"></div>
+      <div class="bi-content">
+        <div class="bi-warn"><span class="bi-bang">!</span> WARNING <em>//</em> 巨型灵能信号</div>
+        <div class="bi-title" id="bi-title">第一阶段 · 星环哨兵</div>
+        <div class="bi-name" id="bi-name">棱镜监视者</div>
+        <div class="bi-en" id="bi-en">PRISM WARDEN</div>
+        <div class="bi-quote" id="bi-quote">「……」</div>
+        <div class="bi-pips" id="bi-pips"></div>
+      </div>
+      <div class="bi-tape bi-tape-bot"></div>
+    </div>
+  </div>
+
+  <div id="boss-phase" class="fx-banner boss-phase" aria-hidden="true">
+    <div class="bp-sweep"></div>
+    <div class="bp-content">
+      <div class="bp-kicker" id="bp-kicker">棱镜监视者 // PRISM WARDEN</div>
+      <div class="bp-main" id="bp-main">PHASE II <em>//</em> 棱镜裂变</div>
+      <div class="bp-sub" id="bp-sub">PHASE TRANSITION · 形态重组中</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       LEVEL-UP OVERLAY
+       ============================================================ -->
+  <section id="levelup" class="layer overlay levelup-layer hidden" role="dialog" aria-modal="true" aria-label="强化选择">
+    <div class="lv-inner">
+      <header class="lv-head">
+        <div class="eyebrow lv-eyebrow"><span class="ey-line"></span> 强化选择 <em>//</em> LEVEL UP</div>
+        <div class="lv-title-row">
+          <h2 class="lv-title">LEVEL <b id="lv-level">07</b></h2>
+          <span class="lv-pending hidden" id="lv-pending">连续强化 ×2</span>
+        </div>
+        <p class="lv-sub">选择一项强化 <span class="lv-dot">·</span> <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 快速选择</p>
+      </header>
+      <div class="lv-cards" id="lv-cards"></div>
+      <footer class="lv-foot">
+        <span class="lv-foot-line"></span>
+        <span>每次升级可选择一项模块 · 选择后立即生效</span>
+        <span class="lv-foot-en">AWAITING OPERATOR INPUT</span>
+        <span class="lv-foot-line"></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAUSE OVERLAY
+       ============================================================ -->
+  <section id="pause" class="layer overlay pause-layer hidden" role="dialog" aria-modal="true" aria-label="作战暂停">
+    <div class="pause-panel">
+      <header class="pause-head">
+        <div>
+          <div class="eyebrow"><span class="ey-line"></span> 作战暂停 <em>//</em> PAUSED</div>
+          <h2 class="pause-title">战术链路已挂起</h2>
+        </div>
+        <div class="pause-head-r">
+          <span class="pause-freeze"><i></i>SIMULATION HALTED</span>
+          <span class="pause-hint"><kbd>ESC</kbd> / <kbd>P</kbd> 继续作战</span>
+        </div>
+      </header>
+
+      <div class="pause-body">
+        <div class="pause-left">
+          <button class="btn btn-primary pause-btn" type="button" data-action="resume">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-play"/></svg>
+            <span class="bg-body"><span class="bg-main">继续作战</span><span class="bg-sub">RESUME OPERATION</span></span>
+            <span class="bs-key"><kbd>ESC</kbd></span>
+          </button>
+          <button class="btn btn-secondary pause-btn" type="button" data-action="restart">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-restart"/></svg>
+            <span class="bg-body"><span class="bg-main">重新开始</span><span class="bg-sub">RESTART · SAME LOADOUT</span></span>
+          </button>
+          <button class="btn btn-ghost pause-btn" type="button" data-action="menu">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-home"/></svg>
+            <span class="bg-body"><span class="bg-main">返回主菜单</span><span class="bg-sub">ABORT TO MAIN MENU</span></span>
+          </button>
+
+          <div class="pause-audio">
+            <span class="pa-label">音频链路 <em>// AUDIO</em></span>
+            <div class="pa-toggles">
+              <button class="toggle-btn" type="button" data-toggle="sfx" aria-pressed="true">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sfx"/></svg>
+                <span class="tg-name">音效 <em>SFX</em></span>
+                <span class="tg-state">ON</span>
+              </button>
+              <button class="toggle-btn" type="button" data-toggle="music" aria-pressed="true">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-music"/></svg>
+                <span class="tg-name">音乐 <em>BGM</em></span>
+                <span class="tg-state">ON</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pause-right">
+          <div class="pause-sum-head">
+            <span class="ps-title">当前作战档案 <em>// RUN SUMMARY</em></span>
+            <span class="ps-count" id="pz-upcount">0 MODULES</span>
+          </div>
+
+          <div class="pz-weapon" id="pz-weapon">
+            <span class="pz-wic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use id="pz-weapon-icon" href="#ic-pulse"/></svg></span>
+            <span class="pz-wtxt">
+              <span class="pz-wname" id="pz-weapon-name">脉冲加农炮</span>
+              <span class="pz-wen"><span id="pz-weapon-en">PULSE CANNON</span><i>//</i><span id="pz-weapon-role">均衡 · 连射</span></span>
+            </span>
+            <span class="pz-wmeta">
+              <span class="pz-mod">改装 <b id="pz-modlevel">Lv.0</b></span>
+              <span class="pz-lv">LV.<b id="pz-level">01</b></span>
+            </span>
+          </div>
+
+          <div class="pz-grid">
+            <div class="pz-cell"><span class="pz-k">波次 <em>WAVE</em></span><span class="pz-v"><b id="pz-wave">01</b><span> / 15</span></span></div>
+            <div class="pz-cell"><span class="pz-k">存活 <em>TIME</em></span><span class="pz-v" id="pz-time">00:00</span></div>
+            <div class="pz-cell"><span class="pz-k">得分 <em>SCORE</em></span><span class="pz-v pz-v-gold" id="pz-score">0</span></div>
+            <div class="pz-cell"><span class="pz-k">装甲 <em>HULL</em></span><span class="pz-v" id="pz-hull">100 / 100</span></div>
+            <div class="pz-cell"><span class="pz-k">伤害 <em>DMG</em></span><span class="pz-v" id="pz-dmg">×1.00</span></div>
+            <div class="pz-cell"><span class="pz-k">暴击 <em>CRIT</em></span><span class="pz-v" id="pz-crit">6%</span></div>
+          </div>
+
+          <div class="pz-upgrades-wrap">
+            <div class="pz-up-title"><span>已装载强化 <em>// UPGRADE MODULES</em></span><span class="pz-up-line"></span></div>
+            <div class="pz-upgrades" id="pz-upgrades"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       END OVERLAYS (populated by main.js)
+       ============================================================ -->
+  <section id="gameover" class="layer overlay end-layer gameover-mode hidden" role="dialog" aria-modal="true" aria-label="作战结算"></section>
+  <section id="victory" class="layer overlay end-layer victory-mode hidden" role="dialog" aria-modal="true" aria-label="胜利结算"></section>
+</div>
+
+<noscript><div class="noscript">星渊协议 // ASTRA ABYSS 需要启用 JavaScript 才能运行。</div></noscript>
+</body>
+</html>

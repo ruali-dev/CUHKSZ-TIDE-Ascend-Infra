@@ -1,0 +1,32 @@
+{
+  "name": "singularity-black-hole",
+  "version": "1.0.0",
+  "description": "SINGULARITY — a cinematic, real-time Schwarzschild black hole simulation built with Three.js, WebGL and custom GLSL shaders.",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "glsl",
+    "black-hole",
+    "ray-marching",
+    "gravitational-lensing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}

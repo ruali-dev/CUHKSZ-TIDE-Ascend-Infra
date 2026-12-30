@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050812">
+  <meta name="description" content="寻路实验室：在双栏画布中实时对比 A*、Dijkstra 与 BFS 的搜索过程、节点数与路径长度。">
+  <title>寻路实验室 · Pathfinding Visualizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="7" y1="38" x2="42" y2="9" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#35E8FF"/>
+                <stop offset="0.52" stop-color="#6E8CFF"/>
+                <stop offset="1" stop-color="#D777FF"/>
+              </linearGradient>
+              <linearGradient id="brandFill" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#12264A"/>
+                <stop offset="1" stop-color="#0A1126"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="45" height="45" rx="14" fill="url(#brandFill)" stroke="url(#brandGrad)" stroke-opacity="0.55" stroke-width="1.5"/>
+            <path d="M11 34.5L18.5 19.5L26.5 28L36.5 12" stroke="url(#brandGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="11" cy="34.5" r="3.3" fill="#35E8FF"/>
+            <circle cx="18.5" cy="19.5" r="3.3" fill="#6E8CFF"/>
+            <circle cx="26.5" cy="28" r="3.3" fill="#A98BFF"/>
+            <circle cx="36.5" cy="12" r="4" fill="#FF74BE" stroke="#0A1126" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="kicker">PATHFINDING VISUALIZER <span>/</span> LAB 01</div>
+          <h1>寻路实验室<span class="title-dot">.</span></h1>
+        </div>
+      </div>
+
+      <div class="top-meta">
+        <div class="meta-pill"><span class="pulse-dot"></span>实时双栏对比</div>
+        <div class="meta-spec" aria-label="支持的算法">A*<i></i>DIJKSTRA<i></i>BFS</div>
+      </div>
+    </header>
+
+    <section class="control-bar glass" aria-label="模拟控制">
+      <div class="speed-control">
+        <div class="speed-head">
+          <span class="control-label">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.2 13.5a7.2 7.2 0 1 1 13.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M10 10.6l3.3-3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="10" cy="11" r="1.5" fill="currentColor"/>
+            </svg>
+            动画速度
+          </span>
+          <output class="speed-value" id="speedValue" for="speedRange">140 <small>节点/秒</small></output>
+        </div>
+        <div class="range-wrap">
+          <span class="range-end">慢</span>
+          <input id="speedRange" type="range" min="30" max="480" step="10" value="140" aria-label="动画速度，节点每秒">
+          <span class="range-end">快</span>
+        </div>
+      </div>
+
+      <div class="control-divider" aria-hidden="true"></div>
+
+      <div class="control-actions">
+        <button class="btn btn-ghost" id="mazeBtn" type="button" title="随机生成迷宫 (M)">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M7.5 3v5.5H3M12.5 17v-5.5H17M17 8.5h-5V3M8.5 17v-3.5H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          随机迷宫
+          <kbd>M</kbd>
+        </button>
+        <button class="btn btn-ghost" id="clearBtn" type="button" title="清空所有障碍">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 15.5h12M5.6 12.2l6.3-6.3a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8l-6.3 6.3H5.6v-3.4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.2 6.8l3.8 3.8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          清除障碍
+        </button>
+        <button class="btn btn-icon" id="resetBtn" type="button" title="重置当前模拟" aria-label="重置当前模拟">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.2 7.3A6.5 6.5 0 1 1 3.6 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M3.8 3.8v3.8H7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="control-spacer"></div>
+
+      <button class="btn btn-primary" id="runBtn" type="button" title="开始 / 暂停对比 (空格)">
+        <span class="run-icon" id="runIcon" aria-hidden="true"></span>
+        <span id="runLabel">开始对比</span>
+        <span class="btn-shine" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <main class="split" id="split">
+      <article class="panel glass" id="panel-left" data-side="left" style="--accent:#3be8ff; --accent-rgb:59,232,255;">
+        <header class="panel-head">
+          <div class="algo-block">
+            <span class="panel-index" aria-hidden="true">A</span>
+            <div class="algo-switch" role="tablist" aria-label="左栏算法">
+              <button class="algo-btn active" type="button" role="tab" aria-selected="true" data-algo="astar">
+                <span class="algo-name">A*</span><span class="algo-sub">启发式搜索</span>
+              </button>
+              <button class="algo-btn" type="button" role="tab" aria-selected="false" data-algo="dijkstra">
+                <span class="algo-name">Dijkstra</span><span class="algo-sub">一致代价</span>
+              </button>
+              <button class="algo-btn" type="button" role="tab" aria-selected="false" data-algo="bfs">
+                <span class="algo-name">BFS</span><span class="algo-sub">广度优先</span>
+              </button>
+            </div>
+          </div>
+          <div class="status-pill" id="status-left" data-status="idle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText-left">待运行</span>
+          </div>
+        </header>
+
+        <div class="stats-row" aria-label="左栏实时数据">
+          <div class="stat">
+            <span class="stat-label">搜索节点</span>
+            <div class="stat-value"><span id="nodes-left">0</span><small>个</small></div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">路径长度</span>
+            <div class="stat-value"><span id="path-left">—</span><small id="pathUnit-left">步</small></div>
+          </div>
+          <div class="stat" title="同速推进下的运行耗时">
+            <span class="stat-label">运行耗时</span>
+            <div class="stat-value"><span id="time-left">0.00</span><small>s</small></div>
+          </div>
+        </div>
+
+        <div class="canvas-shell">
+          <div class="canvas-wrap" id="wrap-left">
+            <canvas id="canvas-left" aria-label="左栏寻路搜索画布：可拖拽绘制障碍并拖动起终点"></canvas>
+            <div class="canvas-grid-tag">GRID <b>41 × 23</b></div>
+            <div class="canvas-edit-hint">拖拽绘制障碍 · 拖动起终点</div>
+          </div>
+        </div>
+
+        <footer class="panel-foot">
+          <div class="legend" aria-label="图例">
+            <span class="legend-item"><span class="legend-swatch search"></span>搜索扩散</span>
+            <span class="legend-item"><span class="legend-swatch path-line"></span>最优路径</span>
+            <span class="legend-item"><span class="legend-swatch start"></span>起点</span>
+            <span class="legend-item"><span class="legend-swatch target"></span>终点</span>
+          </div>
+          <span class="foot-note">同源迷宫 · 同步操作</span>
+        </footer>
+      </article>
+
+      <article class="panel glass" id="panel-right" data-side="right" style="--accent:#b29bff; --accent-rgb:178,155,255;">
+        <header class="panel-head">
+          <div class="algo-block">
+            <span class="panel-index" aria-hidden="true">B</span>
+            <div class="algo-switch" role="tablist" aria-label="右栏算法">
+              <button class="algo-btn" type="button" role="tab" aria-selected="false" data-algo="astar">
+                <span class="algo-name">A*</span><span class="algo-sub">启发式搜索</span>
+              </button>
+              <button class="algo-btn active" type="button" role="tab" aria-selected="true" data-algo="dijkstra">
+                <span class="algo-name">Dijkstra</span><span class="algo-sub">一致代价</span>
+              </button>
+              <button class="algo-btn" type="button" role="tab" aria-selected="false" data-algo="bfs">
+                <span class="algo-name">BFS</span><span class="algo-sub">广度优先</span>
+              </button>
+            </div>
+          </div>
+          <div class="status-pill" id="status-right" data-status="idle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText-right">待运行</span>
+          </div>
+        </header>
+
+        <div class="stats-row" aria-label="右栏实时数据">
+          <div class="stat">
+            <span class="stat-label">搜索节点</span>
+            <div class="stat-value"><span id="nodes-right">0</span><small>个</small></div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">路径长度</span>
+            <div class="stat-value"><span id="path-right">—</span><small id="pathUnit-right">步</small></div>
+          </div>
+          <div class="stat" title="同速推进下的运行耗时">
+            <span class="stat-label">运行耗时</span>
+            <div class="stat-value"><span id="time-right">0.00</span><small>s</small></div>
+          </div>
+        </div>
+
+        <div class="canvas-shell">
+          <div class="canvas-wrap" id="wrap-right">
+            <canvas id="canvas-right" aria-label="右栏寻路搜索画布：可拖拽绘制障碍并拖动起终点"></canvas>
+            <div class="canvas-grid-tag">GRID <b>41 × 23</b></div>
+            <div class="canvas-edit-hint">拖拽绘制障碍 · 拖动起终点</div>
+          </div>
+        </div>
+
+        <footer class="panel-foot">
+          <div class="legend" aria-label="图例">
+            <span class="legend-item"><span class="legend-swatch search"></span>搜索扩散</span>
+            <span class="legend-item"><span class="legend-swatch path-line"></span>最优路径</span>
+            <span class="legend-item"><span class="legend-swatch start"></span>起点</span>
+            <span class="legend-item"><span class="legend-swatch target"></span>终点</span>
+          </div>
+          <span class="foot-note">同源迷宫 · 同步操作</span>
+        </footer>
+      </article>
+    </main>
+
+    <section class="insight glass" aria-label="实时对比面板">
+      <div class="insight-copy">
+        <div class="insight-kicker">LIVE INSIGHT</div>
+        <div class="insight-title-row">
+          <h2>实时对比</h2>
+          <div class="dock-key" aria-label="颜色对应关系">
+            <span><i class="dot-a"></i>A 左栏 <b id="keyA">A*</b></span>
+            <span><i class="dot-b"></i>B 右栏 <b id="keyB">Dijkstra</b></span>
+          </div>
+        </div>
+        <p id="verdict" aria-live="polite">绘制障碍或生成迷宫，点击「开始对比」观察两种算法同场竞速。</p>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="cmp-card" id="cmpCardNodes">
+          <div class="cmp-head">
+            <span class="cmp-label">搜索节点</span>
+            <span class="cmp-badge" id="winNodes">等待</span>
+          </div>
+          <div class="cmp-values">
+            <div class="cmp-val a" id="cmpValNodesA"><i class="dot-a"></i><span class="cmp-mark">A</span><b id="cmpNodesA">0</b></div>
+            <div class="cmp-val b" id="cmpValNodesB"><i class="dot-b"></i><span class="cmp-mark">B</span><b id="cmpNodesB">0</b></div>
+          </div>
+          <div class="cmp-tracks">
+            <span class="cmp-track"><i class="bar-a" id="barNodesA"></i></span>
+            <span class="cmp-track"><i class="bar-b" id="barNodesB"></i></span>
+          </div>
+        </div>
+
+        <div class="cmp-card" id="cmpCardPath">
+          <div class="cmp-head">
+            <span class="cmp-label">路径长度</span>
+            <span class="cmp-badge" id="winPath">等待</span>
+          </div>
+          <div class="cmp-values">
+            <div class="cmp-val a" id="cmpValPathA"><i class="dot-a"></i><span class="cmp-mark">A</span><b id="cmpPathA">—</b></div>
+            <div class="cmp-val b" id="cmpValPathB"><i class="dot-b"></i><span class="cmp-mark">B</span><b id="cmpPathB">—</b></div>
+          </div>
+          <div class="cmp-tracks">
+            <span class="cmp-track"><i class="bar-a" id="barPathA"></i></span>
+            <span class="cmp-track"><i class="bar-b" id="barPathB"></i></span>
+          </div>
+        </div>
+
+        <div class="cmp-card" id="cmpCardTime">
+          <div class="cmp-head">
+            <span class="cmp-label">运行耗时</span>
+            <span class="cmp-badge" id="winTime">等待</span>
+          </div>
+          <div class="cmp-values">
+            <div class="cmp-val a" id="cmpValTimeA"><i class="dot-a"></i><span class="cmp-mark">A</span><b id="cmpTimeA">0.00</b><small>s</small></div>
+            <div class="cmp-val b" id="cmpValTimeB"><i class="dot-b"></i><span class="cmp-mark">B</span><b id="cmpTimeB">0.00</b><small>s</small></div>
+          </div>
+          <div class="cmp-tracks">
+            <span class="cmp-track"><i class="bar-a" id="barTimeA"></i></span>
+            <span class="cmp-track"><i class="bar-b" id="barTimeB"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
