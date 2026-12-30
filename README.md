@@ -21,25 +21,30 @@
 ## 核心技术贡献
 
 **固定镜像下扩展推理引擎**\
-把模块化源码[组装为可挂载文件](build_tools/stage.py)，借助 Python 命名空间包和 `--worker-cls` 接入[自定义执行器](src/ds41_engram_v11/fast_executor.py)与 [Worker](src/ds41_engram_v11/load_worker.py)。两端共用一份七文件目录，不需要在容器内安装软件。[扩展点与生命周期](docs/architecture.md#固定镜像内的扩展点)
+在 TIDE 上配置四机 PD 拓扑，联通平台 Router、vLLM-Ascend 和 Mooncake。通过 Python 命名空间包与 `--worker-cls` 接入自研 [Worker](src/ds41_engram_v11/load_worker.py)，在[自定义执行器](src/ds41_engram_v11/fast_executor.py)中用 `memfd` 减少启动时的管道阻塞。两侧共用[七个挂载文件](build_tools/stage.py)，无需修改镜像。[扩展点与生命周期](docs/architecture.md#固定镜像内的扩展点)
 
 **把权重加载的等待移出关键路径**\
-按 EP 布局在取张量之前[过滤非本地专家辅助权重](src/ds41_engram_v11/load_probe.py)，每个 rank 少处理 129,600 个键。让[两张 Engram 大表](src/ds41_engram_v11/engram_pipeline.py)与普通片并行加载，最慢 Worker 的加载时间从 504.25 降到 384.94 秒。[读表流水线](docs/optimizations.md#2-把-engram-读表移出前台关键路径)
+扩展原生 EP 过滤，在取张量前[跳过非本地专家的量化辅助参数](src/ds41_engram_v11/load_probe.py)，每个 rank 额外排除 129,600 个键。再让[后台线程顺序读取两张 Engram 大表](src/ds41_engram_v11/engram_pipeline.py)，主线程同时加载普通分片。启用流水线后，最慢 Worker 的加载时间从 504.25 降至 384.94 秒。[读表流水线](docs/optimizations.md#2-把-engram-读表移出前台关键路径)
 
 **定位偶发的首问停顿**\
-按副本、TP 和调度形状[跟踪编译与加载](src/ds41_engram_v11/diagnostic_worker.py)，在实际进程内用独立缓冲[补热 C2](src/ds41_engram_v11/c2_probe.py)。两个 P 副本首次短问的 Worker 首步 CPU 调用中位数均从约 9.5 秒降至 0.55 秒以内。[冷编译诊断](docs/optimizations.md#4-从偶发十秒首步定位到-triton-特化)
+用[自研探针](src/ds41_engram_v11/diagnostic_worker.py)按副本、TP 和调度形状追踪编译与加载，定位到 C2 压缩路径的 Triton 冷编译，随后在各 Worker 内用[隔离缓冲预热](src/ds41_engram_v11/c2_probe.py)。两个 P 副本首次短问的 Worker 首步 CPU 调用中位数均从约 9.5 秒降至 0.55 秒以内。[冷编译诊断](docs/optimizations.md#4-从偶发十秒首步定位到-triton-特化)
 
-**缩短投机解码周期**\
-为活跃和空闲 DP 分别捕获 [DSpark 查询图](src/port030/query.py)，接入[旋转 Engram 门控](src/port030/gate/)和 [SWA 槽位映射融合](src/port030/swa/)。32K 单流每轮产出几乎不变，主机周期中位数从 77.755 降至 55.670 ms。[执行路径与边界](docs/optimizations.md#5-缩短-dspark-的每轮周期)
+**缩短 DSpark 投机解码周期**
+
+- **查询图开发**　保留上游 DSpark 的采样和拒绝修正，自行实现[单流查询图捕获与回放](src/port030/query.py)。EP16 下空闲副本也可能参与集合通信，因此活跃与空闲路径各用一张图。
+- **门控移植**　原样复用 vLLM-Ascend 的 A3 旋转 Engram 门控内核，为 910B（A2）实现[布局校验、实例绑定与恢复](src/port030/gate/__init__.py)。
+- **SWA 算子二次开发**　基于上游槽位映射内核，[改写非压缩滑窗的寻址逻辑](src/port030/swa/kernel.py)，一次发射同时生成二维坐标和平面槽位，再[按物理组接入元数据构建器](src/port030/swa/__init__.py)。
+
+32K 单流每轮产出基本持平，主机周期中位数从 77.755 降至 55.670 ms。[执行路径与边界](docs/optimizations.md#5-缩短-dspark-的每轮周期) · [上游来源与修改说明](THIRD_PARTY_NOTICES.md)
 
 **让长历史回到已有前缀的副本**\
-[会话亲和中间件](src/ds41_engram_v11/affinity.py)在负载允许时提示本地 DP 调度，过载时交回原生策略。低负载专项中 18 条请求都落到预期副本。[按引擎采集的计数](src/monitor/)用于区分前缀匹配与实际命中。[亲和与前缀缓存](docs/benchmark.md#亲和与前缀缓存)
+在 P 侧 API 实现[会话亲和中间件](src/ds41_engram_v11/affinity.py)，按会话散列选择副本，参照 vLLM 的负载评分决定何时交回原生调度。低负载下两个会话的 18 条请求均落到预期副本。[按引擎采集的计数](src/monitor/)用于区分前缀匹配与实际命中。[亲和与前缀缓存](docs/benchmark.md#亲和与前缀缓存)
 
 ## 性能实测
 
 ![八组配置的单流持续解码速率。每个点对应一次请求，菱形为每档四次的中位数。](docs/assets/figures/decode.svg)
 
-32K 输入的持续解码中位数从 **36.75 提高到 51.36 tok/s**（+39.76%），128K 从 **36.27 提高到 49.63 tok/s**（+36.84%）。两组对照同为 1M 上限，基线为 K4 诊断版，优化版为 K5 查询图方案。草稿宽度、图、算子和诊断开销同时变化，这是联合收益。回归中前 14 条请求在思考阶段达到生成预算，长文生成质量仍需另测。
+32K 输入的持续解码中位数从 **36.75 提高到 51.36 tok/s**（+39.76%），128K 从 **36.27 提高到 49.63 tok/s**（+36.84%）。两组均为 1M 上限。从 K4 诊断版到 K5 查询图方案，草稿宽度、图、算子和诊断开销同时变化，以上为联合收益。长输入每次的 512 token 生成预算均在思考阶段用完。
 
 - **上下文容量**　1M 为输入和生成合计 1,048,576 token。百万检索由稳定回退版完成，四档共 12/12 个位置正确。最大一条生成 284 token，首输出延迟（TTFT）为 463.42 秒。查询图方案的受控单流测试覆盖至 128K。
 - **前缀复用**　128K 输入在两个 P 各测一对首次和重复请求，平均首输出延迟从 **34.11 降至 3.02 秒**，未做亲和开关消融。另一次回归中，128K 同 P 重复请求的服务端计数命中率为 99.90%。
@@ -102,6 +107,8 @@ python tools/preflight.py v12-k5
 
 ## Engineering Timeline
 
+第一阶段实机验收后，我将开发资产整理成这个独立仓库。下图根据 TIDE 服务配置、部署日志和验收记录还原工程演进。
+
 ![第一阶段两天工程演进。13 份服务配置的创建时间与原生部署、R3 就绪、Agent 验收分别标记。](docs/assets/figures/timeline.svg)
 
 **12 月 29 日**　原生四机 PD 跑通后，逐副本追踪揭示了 Triton 冷编译。补热解决短问停顿后，优化转向权重加载、进程启动、投机解码和会话亲和。
@@ -120,6 +127,8 @@ python tools/preflight.py v12-k5
 
 ## 项目与许可
 
-由 **ruali** 个人维护，使用 GPT 与 Codex 辅助开发。项目记录在香港中文大学（深圳）TIDE 平台上的个人技术实践，不代表学校或平台官方发布。
+这是我（**ruali**）在香港中文大学（深圳）TIDE 平台上主导并维护的个人项目，不代表学校或平台官方发布。
+
+我负责制定技术目标、设计实验，在实测中发现异常并决定技术路线，同时负责算力调度、多 Agent 协调和最终验收。GPT 与 Codex 参与方案讨论、源码分析、实现和测试。
 
 自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据及独立应用工程不随库分发。

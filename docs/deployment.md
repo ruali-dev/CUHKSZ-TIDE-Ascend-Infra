@@ -75,5 +75,5 @@ python -B -X utf8 tools/report11.py --k 4 --startup .local/v11-startup --logs .l
 - `Expected 8, but got 2` 在构造引擎配置时出现，先比对 D 的实际 DP 和连接器 decode.dp_size。P 校验通过只说明 producer 一侧一致。`ModuleNotFoundError` 先查挂载层级、命名空间和使用的解释器。
 - 若首问慢，按请求拆分建连、上传、P 排队与首步、KV 拉取、D 生成和首个非空增量。检查 `phase=runtime`，包括 `step=-`。某个 Worker 没有编译事件不能说明全链路没有等待。
 - 亲和和采集可分别用 `DS41_AFFINITY_ENABLED=0` 与 `DS41_PREFIX_MONITOR=0` 关闭。后者仅 v1.1 有效。`DS41_V11_TIMING=0` 关闭轮计时。`DS41_SPAWN_MODE=native` 使用原生载荷路径，`DS41_TABLE_MODE=native` 禁用流式读表。`ENGRAM_WARMUP=off` 关闭该组补热，框架原生预热仍保留。
-- D 侧 `DS41_V12_QUERY`、`DS41_V12_GATE`、`DS41_V12_SWA` 分别控制独立查询图、旋转门控和槽映射，默认全为 1。需要定位时一次仅改一项，两个 D 的所有 rank 一致，整组重启。查询图关闭时预计 `query_graphs=0`。K、源码与开关变化会隔离缓存。不要在集合通信或 KV 写入后原地重试。
+- D 侧 `DS41_V12_QUERY`、`DS41_V12_GATE`、`DS41_V12_SWA` 分别控制独立查询图、旋转门控和槽映射，默认全为 1。需要定位时一次仅改一项，两个 D 的所有 rank 一致，整组重启。查询图关闭时预计 `query_graphs=0`。D 侧按包内 K、生成文件 `experimental.py` 的内容摘要和启用的开关组合[划分编译缓存目录](../src/experimental/switches.py)。未合入该文件的源码不参与摘要计算。不要在集合通信或 KV 写入后原地重试。
 - 发生输出异常、OOM、设备错误或通信超时时，停止导流并保留日志。将两端切回 v11 的独立六文件配置、`ds41_engram_v11` 挂载和两个 K4 路径，移除 v12 专用环境覆盖，保留 1M 及原拓扑，重启并重新走验收。v11 两端都是 LoadWorker，使用 Affinity v1，无查询图计数。只改 K 或只关三个开关仍是 v12。
