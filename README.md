@@ -59,7 +59,7 @@ DSH Lite 通过本地网关执行多轮工具调用与并发编程任务。约�
 <table>
 <tr>
 <th width="50%">SINGULARITY<br>黑洞模拟</th>
-<th width="50%">星渊协议<br>肉鸽射击</th>
+<th width="50%">星渊协议<br>肉鸽射击 · <a href="https://abyss.ruali.cn/">在线试玩</a></th>
 </tr>
 <tr>
 <td align="center"><a href="docs/assets/agent/singularity.png"><img alt="黑洞、吸积盘与实时参数面板" src="docs/assets/agent/singularity.png" width="100%"></a></td>
