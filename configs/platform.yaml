@@ -1,0 +1,36 @@
+# Form worksheet only. Never pass this file to vllm serve.
+model_mount: /workspace/DeepSeek-V4.1-Flash-1214-w4a8
+shared_arguments:
+  host: "<BIND_ADDRESS>"
+  data-parallel-size: 2
+  data-parallel-rpc-port: "<DP_RPC_PORT>"
+  tensor-parallel-size: 8
+  served-model-name: "<SERVED_NAME>"
+  trust-remote-code: true
+  quantization: ascend
+  gpu-memory-utilization: 0.85
+  enable-chunked-prefill: true
+  max-model-len: 1048576
+  max-num-seqs: 8
+prefill:
+  port: "<P_PORT>"
+  expected_kv_role: kv_producer
+decode:
+  port: "<D_PORT>"
+  expected_kv_role: kv_consumer
+environment:
+  TP_SIZE: "8"
+  DP_SIZE: "2"
+  DP_SIZE_LOCAL: "1"
+  VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+  MULTINODE_SOCKET_IFNAME: "<HOST_IFACE>"
+  SOCKET_IFNAME: "<HOST_IFACE>"
+  NIC_NAME: "<HOST_IFACE>"
+  GLOO_SOCKET_IFNAME: "<HOST_IFACE>"
+  HCCL_SOCKET_IFNAME: "<HOST_IFACE>"
+  TP_SOCKET_IFNAME: "<HOST_IFACE>"
+expected_connector:
+  kv_connector: MooncakeConnectorV2
+  kv_connector_extra_config:
+    prefill: {dp_size: 2, tp_size: 8}
+    decode: {dp_size: 2, tp_size: 8}

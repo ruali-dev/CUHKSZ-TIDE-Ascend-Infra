@@ -1,0 +1,13 @@
+-r requirements.txt
+# CPU tests with local upstream sources
+torch>=2.5
+numpy>=1.26
+safetensors>=0.5
+regex
+# Prometheus lifespan integration
+fastapi
+starlette
+httpx
+prometheus-client
+# Exact offline prompt calibration
+-r benchmark/requirements-optional.txt

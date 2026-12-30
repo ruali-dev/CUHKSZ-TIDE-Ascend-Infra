@@ -1,0 +1,310 @@
+{
+  "retrieval": [
+    {
+      "sequence": 1,
+      "seed": 7319496,
+      "local_prompt_tokens": 262144,
+      "prompt_tokens": 262144,
+      "completion_tokens": 131,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        13108,
+        131023,
+        248931
+      ],
+      "distractors": 1384,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 73805.296,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 276.29,
+      "prefill": "P0",
+      "decode": "D0"
+    },
+    {
+      "sequence": 2,
+      "seed": 7319752,
+      "local_prompt_tokens": 524288,
+      "prompt_tokens": 524288,
+      "completion_tokens": 205,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        26237,
+        262102,
+        497936
+      ],
+      "distractors": 2806,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 174221.808,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 554.28,
+      "prefill": "P1",
+      "decode": "D1"
+    },
+    {
+      "sequence": 3,
+      "seed": 7320008,
+      "local_prompt_tokens": 786432,
+      "prompt_tokens": 786432,
+      "completion_tokens": 218,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        39390,
+        393159,
+        746989
+      ],
+      "distractors": 4150,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 303605.122,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 823.61,
+      "prefill": "P0",
+      "decode": "D1"
+    },
+    {
+      "sequence": 4,
+      "seed": 7320264,
+      "local_prompt_tokens": 1048064,
+      "prompt_tokens": 1048064,
+      "completion_tokens": 284,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        52400,
+        523989,
+        995573
+      ],
+      "distractors": 5586,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 463419.971,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 1116.03,
+      "prefill": "P1",
+      "decode": "D0"
+    }
+  ],
+  "replay": [
+    {
+      "sequence": 1,
+      "seed": 7320264,
+      "local_prompt_tokens": 1048064,
+      "prompt_tokens": 1048064,
+      "completion_tokens": 172,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        52400,
+        523989,
+        995573
+      ],
+      "distractors": 5586,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 13474.903,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 1089.66,
+      "lcp_tokens": 1048064,
+      "pulls": [
+        {
+          "rank": 0,
+          "bytes": 3029693952,
+          "ms": 1080.04
+        },
+        {
+          "rank": 1,
+          "bytes": 3029693952,
+          "ms": 1080.16
+        },
+        {
+          "rank": 2,
+          "bytes": 3029693952,
+          "ms": 1087.75
+        },
+        {
+          "rank": 3,
+          "bytes": 3029693952,
+          "ms": 1089.66
+        },
+        {
+          "rank": 4,
+          "bytes": 3029693952,
+          "ms": 1080.68
+        },
+        {
+          "rank": 5,
+          "bytes": 3029693952,
+          "ms": 1072.16
+        },
+        {
+          "rank": 6,
+          "bytes": 3029693952,
+          "ms": 1088.43
+        },
+        {
+          "rank": 7,
+          "bytes": 3029693952,
+          "ms": 1034.39
+        }
+      ],
+      "prefill": "P1",
+      "decode": "D1"
+    },
+    {
+      "sequence": 2,
+      "seed": 7320264,
+      "local_prompt_tokens": 1048064,
+      "prompt_tokens": 1048064,
+      "completion_tokens": 218,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        52400,
+        523989,
+        995573
+      ],
+      "distractors": 5586,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 13268.87,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 567.96,
+      "lcp_tokens": 1048064,
+      "pulls": [
+        {
+          "rank": 0,
+          "bytes": 3029693952,
+          "ms": 420.33
+        },
+        {
+          "rank": 1,
+          "bytes": 3029693952,
+          "ms": 381.03
+        },
+        {
+          "rank": 2,
+          "bytes": 3029693952,
+          "ms": 412.7
+        },
+        {
+          "rank": 3,
+          "bytes": 3029693952,
+          "ms": 567.96
+        },
+        {
+          "rank": 4,
+          "bytes": 3029693952,
+          "ms": 345.75
+        },
+        {
+          "rank": 5,
+          "bytes": 3029693952,
+          "ms": 553.55
+        },
+        {
+          "rank": 6,
+          "bytes": 3029693952,
+          "ms": 516.96
+        },
+        {
+          "rank": 7,
+          "bytes": 3029693952,
+          "ms": 522.23
+        }
+      ],
+      "prefill": "P1",
+      "decode": "D1"
+    },
+    {
+      "sequence": 3,
+      "seed": 7320264,
+      "local_prompt_tokens": 1048064,
+      "prompt_tokens": 1048064,
+      "completion_tokens": 155,
+      "cached_tokens": 0,
+      "output_budget": 512,
+      "needle_token_offsets": [
+        52400,
+        523989,
+        995573
+      ],
+      "distractors": 5586,
+      "retrieval_hits": [
+        true,
+        true,
+        true
+      ],
+      "ttft_ms": 13125.304,
+      "kv_ranks_seen": 8,
+      "kv_max_observed_ms": 1094.8,
+      "lcp_tokens": 1048018,
+      "pulls": [
+        {
+          "rank": 0,
+          "bytes": 3029693952,
+          "ms": 1082.37
+        },
+        {
+          "rank": 1,
+          "bytes": 3029693952,
+          "ms": 1043.03
+        },
+        {
+          "rank": 2,
+          "bytes": 3029693952,
+          "ms": 1082.21
+        },
+        {
+          "rank": 3,
+          "bytes": 3029693952,
+          "ms": 1085.29
+        },
+        {
+          "rank": 4,
+          "bytes": 3029693952,
+          "ms": 1060.75
+        },
+        {
+          "rank": 5,
+          "bytes": 3029693952,
+          "ms": 1079.15
+        },
+        {
+          "rank": 6,
+          "bytes": 3029693952,
+          "ms": 1094.8
+        },
+        {
+          "rank": 7,
+          "bytes": 3029693952,
+          "ms": 1085.51
+        }
+      ],
+      "prefill": "P1",
+      "decode": "D0"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "v11-k4": {
+    "zip": "669de4152d53f19f50d189df85cdc1cf2f0108678476f6e0f7582632a721660f",
+    "files": {
+      "affinity.py": "0f813011718e870d3044ac4d54d82e7d05ebd46e06ae652deca47eed8710ea06",
+      "fast_executor.py": "f82bb32a98e0760cfded6958ba31d69e3224cbf1816238c15421f3ab50bae091",
+      "prefill-k4.yaml": "fc7f7afb44ee00358344a843bd29f4bc4c2e639d80bda67a0408d9416446e10f",
+      "decode-k4.yaml": "bb883b97bdd0a77fc5c6e843716b8899161c1c17b48a67beb33836b5dbc33fac",
+      "spawn_payload.py": "c50fe3e19d94a90b5164183968d444a62e4557c74a20426a6cd4703264d5cb60",
+      "load_worker.py": "0b6971bd0536c7acb8db0ea117c143d49b6e51b2aa87e02435b514c55f73e7d7"
+    }
+  },
+  "v12-k4": {
+    "zip": "47250aa1c6a24b147969e8b85c6695ed5a940789af4bcbdd135fc57c516da5d0",
+    "files": {
+      "affinity.py": "855b3e8baef4ca1c3aeff31b26cc592690556db96fd87988019af9f44c34ea47",
+      "fast_executor.py": "01b16199e0fcdc6af7daef809790e89b8ca97fe4ab4105db41fbf182032a8c05",
+      "prefill-k4.yaml": "525571588caad8415aece20bb2f0030a3ffcbf01a17a872ca34be0f19fa30642",
+      "decode-k4.yaml": "294e286dc68ed8614a1c53b6a2433eedc2ab4faafee51df9b0d58dfae76581f7",
+      "spawn_payload.py": "212e8e648d7255c005221527c95b76662c56e866c38a24ce45a5c9f29dee7134",
+      "load_worker.py": "0a571bc98476e8870f8c6f1c245fa4565654fc26c0820b4e6a4be48040f9f394",
+      "experimental.py": "554c5ac0ce317640e6bed2e1663486ae1245c71bd74fab56b2ab93258a402c7c"
+    }
+  },
+  "v12-k5": {
+    "zip": "4585471023c4a4ac4911fe905b62800d2c6fac85e14bea50a98f264f5afda0a1",
+    "files": {
+      "affinity.py": "855b3e8baef4ca1c3aeff31b26cc592690556db96fd87988019af9f44c34ea47",
+      "fast_executor.py": "751a32a718e9e7039e5dede9d6adb31ee9b4c512944f8a50aa84481a97ea805e",
+      "prefill-k5.yaml": "5bec0babac8e5516603c878d7f420eb5d504143237cabdbc57e39717a5eb1e71",
+      "decode-k5.yaml": "662da14eadd08ad9934f330fdf463c62f2ad051020a138c1cfb87df52d638165",
+      "spawn_payload.py": "212e8e648d7255c005221527c95b76662c56e866c38a24ce45a5c9f29dee7134",
+      "load_worker.py": "0a571bc98476e8870f8c6f1c245fa4565654fc26c0820b4e6a4be48040f9f394",
+      "experimental.py": "f4f362f867f51cbc8ec67fa1f1560870cdeeb142a218a6e47a0856e769b813c5"
+    }
+  }
+}

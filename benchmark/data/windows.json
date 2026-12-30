@@ -1,0 +1,737 @@
+{
+  "snapshot_counts": {
+    "v9-B": 8,
+    "v9-C": 16,
+    "v10": 16,
+    "v11": 20,
+    "v11-1M": 20,
+    "diag1": 20,
+    "diag2": 20,
+    "R3": 20
+  },
+  "prefix": {
+    "0": [
+      {
+        "queries": 41,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 82,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 123,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 32890,
+        "hits": 0,
+        "delta_queries": 32767,
+        "delta_hits": 0
+      },
+      {
+        "queries": 65657,
+        "hits": 32640,
+        "delta_queries": 32767,
+        "delta_hits": 32640
+      },
+      {
+        "queries": 196728,
+        "hits": 32640,
+        "delta_queries": 131071,
+        "delta_hits": 0
+      },
+      {
+        "queries": 327799,
+        "hits": 163584,
+        "delta_queries": 131071,
+        "delta_hits": 130944
+      },
+      {
+        "queries": 328148,
+        "hits": 163584,
+        "delta_queries": 349,
+        "delta_hits": 0
+      },
+      {
+        "queries": 328612,
+        "hits": 163840,
+        "delta_queries": 464,
+        "delta_hits": 256
+      }
+    ],
+    "1": [
+      {
+        "queries": 41,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 82,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 123,
+        "hits": 0,
+        "delta_queries": 41,
+        "delta_hits": 0
+      },
+      {
+        "queries": 32890,
+        "hits": 0,
+        "delta_queries": 32767,
+        "delta_hits": 0
+      },
+      {
+        "queries": 65657,
+        "hits": 32640,
+        "delta_queries": 32767,
+        "delta_hits": 32640
+      },
+      {
+        "queries": 196728,
+        "hits": 32640,
+        "delta_queries": 131071,
+        "delta_hits": 0
+      },
+      {
+        "queries": 327799,
+        "hits": 163584,
+        "delta_queries": 131071,
+        "delta_hits": 130944
+      },
+      {
+        "queries": 327866,
+        "hits": 163584,
+        "delta_queries": 67,
+        "delta_hits": 0
+      },
+      {
+        "queries": 328236,
+        "hits": 163584,
+        "delta_queries": 370,
+        "delta_hits": 0
+      }
+    ]
+  },
+  "graph": {
+    "D0-idle0": [
+      {
+        "attempts": 1,
+        "replay": 1,
+        "fallback": 0
+      },
+      {
+        "attempts": 64,
+        "replay": 64,
+        "fallback": 0
+      },
+      {
+        "attempts": 128,
+        "replay": 128,
+        "fallback": 0
+      },
+      {
+        "attempts": 192,
+        "replay": 192,
+        "fallback": 0
+      },
+      {
+        "attempts": 256,
+        "replay": 256,
+        "fallback": 0
+      },
+      {
+        "attempts": 320,
+        "replay": 320,
+        "fallback": 0
+      },
+      {
+        "attempts": 384,
+        "replay": 384,
+        "fallback": 0
+      },
+      {
+        "attempts": 448,
+        "replay": 448,
+        "fallback": 0
+      },
+      {
+        "attempts": 512,
+        "replay": 512,
+        "fallback": 0
+      }
+    ],
+    "D0-idle1": [
+      {
+        "attempts": 1,
+        "replay": 1,
+        "fallback": 0
+      },
+      {
+        "attempts": 64,
+        "replay": 64,
+        "fallback": 0
+      },
+      {
+        "attempts": 128,
+        "replay": 128,
+        "fallback": 0
+      },
+      {
+        "attempts": 192,
+        "replay": 192,
+        "fallback": 0
+      },
+      {
+        "attempts": 256,
+        "replay": 256,
+        "fallback": 0
+      },
+      {
+        "attempts": 320,
+        "replay": 320,
+        "fallback": 0
+      },
+      {
+        "attempts": 384,
+        "replay": 384,
+        "fallback": 0
+      },
+      {
+        "attempts": 448,
+        "replay": 448,
+        "fallback": 0
+      },
+      {
+        "attempts": 512,
+        "replay": 512,
+        "fallback": 0
+      },
+      {
+        "attempts": 576,
+        "replay": 576,
+        "fallback": 0
+      },
+      {
+        "attempts": 640,
+        "replay": 640,
+        "fallback": 0
+      },
+      {
+        "attempts": 704,
+        "replay": 704,
+        "fallback": 0
+      },
+      {
+        "attempts": 768,
+        "replay": 768,
+        "fallback": 0
+      },
+      {
+        "attempts": 832,
+        "replay": 832,
+        "fallback": 0
+      },
+      {
+        "attempts": 896,
+        "replay": 896,
+        "fallback": 0
+      },
+      {
+        "attempts": 960,
+        "replay": 960,
+        "fallback": 0
+      },
+      {
+        "attempts": 1024,
+        "replay": 1024,
+        "fallback": 0
+      },
+      {
+        "attempts": 1088,
+        "replay": 1088,
+        "fallback": 0
+      },
+      {
+        "attempts": 1152,
+        "replay": 1152,
+        "fallback": 0
+      },
+      {
+        "attempts": 1216,
+        "replay": 1216,
+        "fallback": 0
+      },
+      {
+        "attempts": 1280,
+        "replay": 1280,
+        "fallback": 0
+      }
+    ],
+    "D1-idle0": [
+      {
+        "attempts": 1,
+        "replay": 1,
+        "fallback": 0
+      },
+      {
+        "attempts": 64,
+        "replay": 64,
+        "fallback": 0
+      },
+      {
+        "attempts": 128,
+        "replay": 128,
+        "fallback": 0
+      },
+      {
+        "attempts": 192,
+        "replay": 192,
+        "fallback": 0
+      },
+      {
+        "attempts": 256,
+        "replay": 256,
+        "fallback": 0
+      },
+      {
+        "attempts": 320,
+        "replay": 320,
+        "fallback": 0
+      },
+      {
+        "attempts": 384,
+        "replay": 384,
+        "fallback": 0
+      },
+      {
+        "attempts": 448,
+        "replay": 448,
+        "fallback": 0
+      },
+      {
+        "attempts": 512,
+        "replay": 512,
+        "fallback": 0
+      },
+      {
+        "attempts": 576,
+        "replay": 576,
+        "fallback": 0
+      },
+      {
+        "attempts": 640,
+        "replay": 640,
+        "fallback": 0
+      },
+      {
+        "attempts": 704,
+        "replay": 704,
+        "fallback": 0
+      },
+      {
+        "attempts": 768,
+        "replay": 768,
+        "fallback": 0
+      },
+      {
+        "attempts": 832,
+        "replay": 832,
+        "fallback": 0
+      },
+      {
+        "attempts": 896,
+        "replay": 896,
+        "fallback": 0
+      },
+      {
+        "attempts": 960,
+        "replay": 960,
+        "fallback": 0
+      }
+    ],
+    "D1-idle1": [
+      {
+        "attempts": 1,
+        "replay": 1,
+        "fallback": 0
+      },
+      {
+        "attempts": 64,
+        "replay": 64,
+        "fallback": 0
+      },
+      {
+        "attempts": 128,
+        "replay": 128,
+        "fallback": 0
+      },
+      {
+        "attempts": 192,
+        "replay": 192,
+        "fallback": 0
+      },
+      {
+        "attempts": 256,
+        "replay": 256,
+        "fallback": 0
+      },
+      {
+        "attempts": 320,
+        "replay": 320,
+        "fallback": 0
+      },
+      {
+        "attempts": 384,
+        "replay": 384,
+        "fallback": 0
+      },
+      {
+        "attempts": 448,
+        "replay": 448,
+        "fallback": 0
+      },
+      {
+        "attempts": 512,
+        "replay": 512,
+        "fallback": 0
+      },
+      {
+        "attempts": 576,
+        "replay": 576,
+        "fallback": 0
+      },
+      {
+        "attempts": 640,
+        "replay": 640,
+        "fallback": 0
+      },
+      {
+        "attempts": 704,
+        "replay": 704,
+        "fallback": 0
+      },
+      {
+        "attempts": 768,
+        "replay": 768,
+        "fallback": 0
+      }
+    ]
+  },
+  "speculation": {
+    "diag2": {
+      "32": {
+        "drafted": 2892,
+        "accepted": 1331,
+        "position_counts": [
+          564,
+          369,
+          250,
+          148
+        ],
+        "host_windows": 8,
+        "spec_windows": 8,
+        "cycle_ms": 77.755
+      },
+      "128": {
+        "drafted": 2936,
+        "accepted": 1318,
+        "position_counts": [
+          575,
+          368,
+          241,
+          134
+        ],
+        "host_windows": 8,
+        "spec_windows": 10,
+        "cycle_ms": 77.3595
+      }
+    },
+    "r3": {
+      "32": {
+        "drafted": 3605,
+        "accepted": 1329,
+        "position_counts": [
+          552,
+          358,
+          228,
+          128,
+          63
+        ],
+        "host_windows": 8,
+        "spec_windows": 7,
+        "cycle_ms": 55.67
+      },
+      "128": {
+        "drafted": 3500,
+        "accepted": 1350,
+        "position_counts": [
+          536,
+          370,
+          238,
+          130,
+          76
+        ],
+        "host_windows": 8,
+        "spec_windows": 7,
+        "cycle_ms": 59.1475
+      }
+    }
+  },
+  "host_cycles": {
+    "diag2": [
+      {
+        "decode": "D0",
+        "sequence": 7,
+        "context_k": 32,
+        "cycle_us": 77830,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32302
+      },
+      {
+        "decode": "D0",
+        "sequence": 7,
+        "context_k": 32,
+        "cycle_us": 77759,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 31261
+      },
+      {
+        "decode": "D1",
+        "sequence": 8,
+        "context_k": 32,
+        "cycle_us": 78966,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32996
+      },
+      {
+        "decode": "D1",
+        "sequence": 8,
+        "context_k": 32,
+        "cycle_us": 77751,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33079
+      },
+      {
+        "decode": "D1",
+        "sequence": 9,
+        "context_k": 32,
+        "cycle_us": 77068,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33378
+      },
+      {
+        "decode": "D1",
+        "sequence": 9,
+        "context_k": 32,
+        "cycle_us": 76427,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33263
+      },
+      {
+        "decode": "D1",
+        "sequence": 10,
+        "context_k": 32,
+        "cycle_us": 78955,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33521
+      },
+      {
+        "decode": "D1",
+        "sequence": 10,
+        "context_k": 32,
+        "cycle_us": 77288,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32797
+      },
+      {
+        "decode": "D0",
+        "sequence": 11,
+        "context_k": 128,
+        "cycle_us": 77133,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 30798
+      },
+      {
+        "decode": "D0",
+        "sequence": 11,
+        "context_k": 128,
+        "cycle_us": 78949,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 31634
+      },
+      {
+        "decode": "D1",
+        "sequence": 12,
+        "context_k": 128,
+        "cycle_us": 77258,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33029
+      },
+      {
+        "decode": "D1",
+        "sequence": 12,
+        "context_k": 128,
+        "cycle_us": 77832,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32575
+      },
+      {
+        "decode": "D1",
+        "sequence": 13,
+        "context_k": 128,
+        "cycle_us": 76993,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33276
+      },
+      {
+        "decode": "D1",
+        "sequence": 13,
+        "context_k": 128,
+        "cycle_us": 79580,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32890
+      },
+      {
+        "decode": "D1",
+        "sequence": 14,
+        "context_k": 128,
+        "cycle_us": 76827,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 32419
+      },
+      {
+        "decode": "D1",
+        "sequence": 14,
+        "context_k": 128,
+        "cycle_us": 77461,
+        "forward_n": 64,
+        "fw_aot_n": 64,
+        "fw_aot_us": 33690
+      }
+    ],
+    "r3": [
+      {
+        "decode": "D1",
+        "sequence": 7,
+        "context_k": 32,
+        "cycle_us": 56403
+      },
+      {
+        "decode": "D1",
+        "sequence": 7,
+        "context_k": 32,
+        "cycle_us": 55478
+      },
+      {
+        "decode": "D0",
+        "sequence": 8,
+        "context_k": 32,
+        "cycle_us": 56997
+      },
+      {
+        "decode": "D0",
+        "sequence": 8,
+        "context_k": 32,
+        "cycle_us": 55862
+      },
+      {
+        "decode": "D0",
+        "sequence": 9,
+        "context_k": 32,
+        "cycle_us": 55963
+      },
+      {
+        "decode": "D0",
+        "sequence": 9,
+        "context_k": 32,
+        "cycle_us": 55362
+      },
+      {
+        "decode": "D0",
+        "sequence": 10,
+        "context_k": 32,
+        "cycle_us": 55391
+      },
+      {
+        "decode": "D0",
+        "sequence": 10,
+        "context_k": 32,
+        "cycle_us": 55080
+      },
+      {
+        "decode": "D1",
+        "sequence": 11,
+        "context_k": 128,
+        "cycle_us": 59751
+      },
+      {
+        "decode": "D1",
+        "sequence": 11,
+        "context_k": 128,
+        "cycle_us": 59822
+      },
+      {
+        "decode": "D1",
+        "sequence": 12,
+        "context_k": 128,
+        "cycle_us": 59291
+      },
+      {
+        "decode": "D1",
+        "sequence": 12,
+        "context_k": 128,
+        "cycle_us": 59099
+      },
+      {
+        "decode": "D1",
+        "sequence": 13,
+        "context_k": 128,
+        "cycle_us": 59196
+      },
+      {
+        "decode": "D1",
+        "sequence": 13,
+        "context_k": 128,
+        "cycle_us": 59087
+      },
+      {
+        "decode": "D1",
+        "sequence": 14,
+        "context_k": 128,
+        "cycle_us": 58830
+      },
+      {
+        "decode": "D1",
+        "sequence": 14,
+        "context_k": 128,
+        "cycle_us": 58166
+      }
+    ]
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "window_ms": [
+    4933120,
+    6733120
+  ],
+  "overlap_ms": [
+    5946120,
+    5971120
+  ],
+  "bucket_seconds": 5,
+  "output_offsets_s": {
+    "102": [
+      0.9543,
+      3.0557,
+      5.0636,
+      7.1112,
+      9.2096,
+      11.2129,
+      13.2918,
+      15.3206,
+      17.3656,
+      19.3924,
+      21.4717,
+      23.5096
+    ],
+    "111": [
+      1.2646,
+      3.3183,
+      5.3669,
+      7.4126,
+      9.4424,
+      11.5619,
+      13.5711,
+      15.6218,
+      17.6751,
+      19.7505,
+      21.8144,
+      23.9002
+    ],
+    "158": [
+      1.4729,
+      3.532,
+      5.5744,
+      7.5854,
+      9.6204,
+      11.6757,
+      13.7278,
+      15.7914,
+      17.8604,
+      19.9219,
+      21.9511,
+      23.9922
+    ],
+    "171": [
+      0.3465,
+      2.3716,
+      4.3819,
+      6.4408,
+      8.4772,
+      10.5086,
+      12.6015,
+      14.6594,
+      16.6724,
+      18.6877,
+      20.7206,
+      22.7442,
+      24.8483
+    ],
+    "176": [
+      0.5208,
+      2.5432,
+      4.5731,
+      6.6152,
+      8.7055,
+      10.722,
+      12.8825,
+      14.9258,
+      16.9302,
+      18.9516,
+      20.9878,
+      24.115
+    ],
+    "177": [
+      2.4643,
+      7.9037,
+      10.1757,
+      14.1031,
+      16.4582,
+      21.283,
+      24.0726
+    ],
+    "178": [
+      1.4738,
+      3.5327,
+      5.5997,
+      7.6056,
+      9.6216,
+      11.6762,
+      13.6769,
+      15.7079,
+      17.7312,
+      19.7513,
+      21.815,
+      23.901
+    ]
+  },
+  "qa": [
+    {
+      "name": "file:// loads game",
+      "passed": true
+    },
+    {
+      "name": "menu visible / hud hidden",
+      "passed": true
+    },
+    {
+      "name": "5 weapon cards rendered",
+      "passed": true
+    },
+    {
+      "name": "weapon card click selects rail",
+      "passed": true
+    },
+    {
+      "name": "Digit4 selects arc",
+      "passed": true
+    },
+    {
+      "name": "KeyD cycles to swarm",
+      "passed": true
+    },
+    {
+      "name": "KeyA cycles back to arc",
+      "passed": true
+    },
+    {
+      "name": "music toggle works + persists",
+      "passed": true
+    },
+    {
+      "name": "music toggle restores",
+      "passed": true
+    },
+    {
+      "name": "howto opens",
+      "passed": true
+    },
+    {
+      "name": "howto closes with Esc",
+      "passed": true
+    },
+    {
+      "name": "Enter starts run with selected weapon",
+      "passed": true
+    },
+    {
+      "name": "HUD visible + menu hidden",
+      "passed": true
+    },
+    {
+      "name": "stage playing class",
+      "passed": true
+    },
+    {
+      "name": "real mouse firing damages/kills wave 1",
+      "passed": true
+    },
+    {
+      "name": "Space dash triggers cooldown + movement",
+      "passed": true
+    },
+    {
+      "name": "level-up overlay appears with 3 cards",
+      "passed": true
+    },
+    {
+      "name": "clicking a card applies upgrade and resumes",
+      "passed": true
+    },
+    {
+      "name": "Esc pauses and shows pause summary",
+      "passed": true
+    },
+    {
+      "name": "Resume button works",
+      "passed": true
+    },
+    {
+      "name": "Pause restart keeps loadout and resets run",
+      "passed": true
+    },
+    {
+      "name": "Pause menu returns to menu",
+      "passed": true
+    },
+    {
+      "name": "menu record persisted",
+      "passed": true
+    },
+    {
+      "name": "gameover overlay appears with stats and record",
+      "passed": true
+    },
+    {
+      "name": "gameover retry same loadout works",
+      "passed": true
+    },
+    {
+      "name": "change loadout returns to menu",
+      "passed": true
+    },
+    {
+      "name": "highscore displayed on menu",
+      "passed": true
+    },
+    {
+      "name": "victory overlay appears",
+      "passed": true
+    },
+    {
+      "name": "continue endless resumes into wave 16",
+      "passed": true
+    },
+    {
+      "name": "scales cleanly at 1366x768",
+      "passed": true
+    },
+    {
+      "name": "scales cleanly at 1920x1080",
+      "passed": true
+    },
+    {
+      "name": "scales cleanly at 1024x768",
+      "passed": true
+    },
+    {
+      "name": "no runtime / console errors",
+      "passed": true
+    }
+  ]
+}

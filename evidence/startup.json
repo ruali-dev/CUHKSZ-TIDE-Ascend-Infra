@@ -1,0 +1,52 @@
+{
+  "v8_api_ready_s": [
+    [
+      579,
+      579,
+      597,
+      599
+    ],
+    [
+      578,
+      578,
+      593,
+      593
+    ],
+    [
+      580,
+      580,
+      593,
+      594
+    ]
+  ],
+  "r3_api_ready_s": [
+    781,
+    781,
+    792,
+    792
+  ],
+  "r3_warm_ranks": 32,
+  "r3_runtime_misses": 0,
+  "last_counters": {
+    "D0-idle1": {
+      "attempts": 1280,
+      "replay": 1280,
+      "fallback": 0
+    },
+    "D1-idle1": {
+      "attempts": 768,
+      "replay": 768,
+      "fallback": 0
+    },
+    "D1-idle0": {
+      "attempts": 960,
+      "replay": 960,
+      "fallback": 0
+    },
+    "D0-idle0": {
+      "attempts": 512,
+      "replay": 512,
+      "fallback": 0
+    }
+  }
+}

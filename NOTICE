@@ -1,0 +1,16 @@
+CUHKSZ-TIDE-Ascend-Infra
+Copyright 2026 ruali
+
+An independent project maintained by ruali, with development assistance
+from GPT and Codex. This is not an official university or platform release.
+
+This distribution includes material from vLLM and vLLM-Ascend.
+Copyright contributors to the vLLM project
+Licensed under the Apache License, Version 2.0.
+
+The v12 deployment modules incorporate the vLLM-Ascend v0.34.0rc1
+Engram gate kernel and a modified v0.30.0 packed cache slot mapping
+kernel. The benchmark source uses an adapted vLLM v0.30.0 prompt format.
+
+See THIRD_PARTY_NOTICES.md for file-level provenance and changes.
+The license text is included in LICENSE and licenses/Apache-2.0.txt.

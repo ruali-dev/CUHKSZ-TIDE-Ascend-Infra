@@ -1,0 +1,2 @@
+# Only for generating calibrated DeepSeek 1214 prompts.
+tokenizers==0.23.3

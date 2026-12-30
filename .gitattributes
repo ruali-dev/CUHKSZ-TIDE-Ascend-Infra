@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.pdf binary
+*.mp4 binary
+# Preserve a few byte-pinned originals with mixed line endings.
+src/ds41_engram_v11/slot_probe.py -text whitespace=cr-at-eol
+src/port030/gate/__init__.py -text whitespace=cr-at-eol,-blank-at-eof
+src/port030/swa/__init__.py -text whitespace=cr-at-eol
+src/port030/swa/kernel.py -text whitespace=cr-at-eol
