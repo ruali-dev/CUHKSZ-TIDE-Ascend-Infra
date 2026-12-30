@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="540" viewBox="0 0 1040 540" role="img" aria-labelledby="title desc">
+<title id="title">单流持续解码</title><desc id="desc">同一输入长度每版四次，每次生成 512 token。行内显示实测样本和中位数。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="538" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">单流持续解码</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">tok/s   ·   每档 4 次 × 512 token</text>
+<text x="110" y="159" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">v9 · 非投机</text>
+<text class="mono" x="33" y="159" font-size="19" font-weight="700" text-anchor="start" fill="var(--sub)" letter-spacing="0">256K</text>
+<text x="110" y="200" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">v9 · K5</text>
+<text x="110" y="241" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">v10 · K5</text>
+<text x="110" y="282" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">v11 · K4</text>
+<text x="110" y="339" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">v11 · K4</text>
+<text class="mono" x="33" y="339" font-size="19" font-weight="700" text-anchor="start" fill="var(--sub)" letter-spacing="0">1M</text>
+<text x="110" y="380" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">诊断 1 · K4</text>
+<text x="110" y="421" font-size="18" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">诊断 2 · K4</text>
+<rect x="23" y="436" width="994" height="38" rx="8" fill="var(--pfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="110" y="462" font-size="18" font-weight="650" text-anchor="start" fill="var(--ink)" letter-spacing="0">R3 · K5</text>
+<path d="M30 303L1010 303" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="34" y="99" font-size="18" font-weight="600" text-anchor="start" fill="var(--sub)" letter-spacing="0">配置上限  /  实验组</text>
+<text x="258" y="99" font-size="22" font-weight="700" text-anchor="start" fill="var(--p)" letter-spacing="0">32K 输入</text>
+<path d="M288.5 128L288.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="288.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">20</text>
+<path d="M349.5 128L349.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="349.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">30</text>
+<path d="M410.5 128L410.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="410.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">40</text>
+<path d="M471.5 128L471.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="471.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">50</text>
+<path d="M532.5 128L532.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="532.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">60</text>
+<path d="M359.52 152L360.45 152" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="359.52" cy="142" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="360.3" cy="147" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="360.45" cy="157" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="359.75" cy="162" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M353.02 152l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="159" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">31.73</text>
+<path d="M384.87 193L396.21 193" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="384.87" cy="183" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="392.92" cy="188" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="396.21" cy="198" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="391.01" cy="203" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M384.97 193l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="200" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">36.96</text>
+<path d="M375.11 234L399.3 234" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="397.86" cy="224" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="375.11" cy="229" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="393.57" cy="239" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="399.3" cy="244" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M388.71 234l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="241" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">37.58</text>
+<path d="M382.2 275L408.68 275" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="382.2" cy="265" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="396.08" cy="270" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="382.87" cy="280" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="408.68" cy="285" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M382.48 275l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="282" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">36.55</text>
+<path d="M371.91 332L388.19 332" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="371.91" cy="322" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="384.32" cy="327" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="371.98" cy="337" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="388.19" cy="342" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M371.15 332l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="339" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">34.70</text>
+<path d="M368.45 373L433.51 373" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="368.45" cy="363" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="378.85" cy="368" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="433.51" cy="378" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="392.8" cy="383" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M378.83 373l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="380" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">35.96</text>
+<path d="M383.47 414L397.57 414" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="383.47" cy="404" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="397.57" cy="409" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="392.05" cy="419" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="389.25" cy="424" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M383.65 414l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="421" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">36.75</text>
+<path d="M469.65 455L494.84 455" fill="none" stroke="var(--p)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="474.85" cy="445" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="494.84" cy="450" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="484.69" cy="460" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<circle cx="469.65" cy="465" r="3.8" fill="var(--panel)" stroke="var(--p)" stroke-width="1.7"/>
+<path d="M472.77 455l7 -7 7 7 -7 7Z" fill="var(--p)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="603" y="462" font-size="20" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">51.36</text>
+<text x="657" y="99" font-size="22" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">128K 输入</text>
+<path d="M687.5 128L687.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="687.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">20</text>
+<path d="M748.5 128L748.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="748.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">30</text>
+<path d="M809.5 128L809.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="809.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">40</text>
+<path d="M870.5 128L870.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="870.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">50</text>
+<path d="M931.5 128L931.5 470" fill="none" stroke="var(--rule)" stroke-width="1.4" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 5"/>
+<text class="mono" x="931.5" y="121" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">60</text>
+<path d="M686.05 152L750.46 152" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="686.05" cy="142" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="750.3" cy="147" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="750.46" cy="157" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="749.64" cy="162" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M742.97 152l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="159" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">30.24</text>
+<path d="M784.14 193L809.8 193" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="809.8" cy="183" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="784.14" cy="188" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="792.57" cy="198" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="803.35" cy="203" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M790.96 193l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="200" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">38.11</text>
+<path d="M775.1 234L804.16 234" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790.56" cy="224" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="775.1" cy="229" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="804.16" cy="239" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="795.79" cy="244" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M786.18 234l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="241" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">37.32</text>
+<path d="M783.08 275L794.79 275" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="794.79" cy="265" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="783.08" cy="270" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="788.52" cy="280" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="789.03" cy="285" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M781.78 275l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="282" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">36.60</text>
+<path d="M763.34 332L796.2 332" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="763.34" cy="322" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="772.56" cy="327" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="796.2" cy="337" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="790.06" cy="342" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M774.31 332l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="339" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">35.38</text>
+<path d="M765.02 373L784.96 373" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="765.02" cy="363" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="775.05" cy="368" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="784.96" cy="378" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="778.34" cy="383" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M769.69 373l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="380" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">34.62</text>
+<path d="M784.42 414L790.03 414" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="787.75" cy="404" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="790.03" cy="409" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="784.42" cy="419" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="785.78" cy="424" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M779.76 414l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="421" font-size="20" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">36.27</text>
+<path d="M853.27 455L902.13 455" fill="none" stroke="var(--d)" stroke-width="2" opacity="0.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="868.41" cy="445" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="902.13" cy="450" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="853.27" cy="460" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<circle cx="868.13" cy="465" r="3.8" fill="var(--panel)" stroke="var(--d)" stroke-width="1.7"/>
+<path d="M861.27 455l7 -7 7 7 -7 7Z" fill="var(--d)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="1002" y="462" font-size="20" font-weight="700" text-anchor="end" fill="var(--d)" letter-spacing="0">49.63</text>
+<circle cx="44" cy="505" r="4.5" fill="var(--panel)" stroke="var(--sub)" stroke-width="2"/>
+<text x="59" y="511" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">单次请求</text>
+<path d="M186 505l7 -7 7 7 -7 7Z" fill="var(--sub)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="209" y="511" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">中位数</text>
+<path d="M318 505L355 505" fill="none" stroke="var(--sub)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="366" y="511" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">实测范围</text>
+<text x="1004" y="511" font-size="17" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">同一刻度   ·   组间同时改变了多项配置</text>
+</svg>

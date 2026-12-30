@@ -4,6 +4,8 @@
 
 ## 四机并行域
 
+![四机并行域与 Mooncake KV 传输，虚线为向 Router 返回的交接信息和流式输出](assets/figures/architecture.svg)
+
 | 逻辑节点 | 本地卡 | DP rank | 侧内 EP rank | 接入方式 |
 | --- | ---: | ---: | --- | --- |
 | P0 | 8 | 0 | 0–7 | Prefill API，现场两个 API 进程，连接两个 P 引擎 |

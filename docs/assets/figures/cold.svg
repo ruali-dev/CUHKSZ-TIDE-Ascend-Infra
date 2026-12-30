@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="303" viewBox="0 0 1040 303" role="img" aria-labelledby="title desc">
+<title id="title">Triton 冷编译与首步耗时</title><desc id="desc">每个 P 副本首次短问，取 8 个 TP 的中位数。v4 启用 C2 补热。首步新增编译从每 TP 两次降至零，图中未计入客户端和网络等待。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="301" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">Triton 冷编译与首步耗时</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">Worker CPU 调用  ·  秒</text>
+<text x="35" y="88" font-size="18" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">每个 P 副本首次短问，取 8 个 TP 的中位数</text>
+<circle cx="764" cy="82" r="6" fill="var(--d)" stroke="none" stroke-width="1"/>
+<text x="778" y="89" font-size="18" font-weight="600" text-anchor="start" fill="var(--d)" letter-spacing="0">v3</text>
+<circle cx="914" cy="82" r="6" fill="var(--p)" stroke="none" stroke-width="1"/>
+<text x="928" y="89" font-size="18" font-weight="600" text-anchor="start" fill="var(--p)" letter-spacing="0">v4</text>
+<path d="M230 133L230 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="230" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">0</text>
+<path d="M359 133L359 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="359" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">2</text>
+<path d="M488 133L488 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="488" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">4</text>
+<path d="M617 133L617 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="617" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">6</text>
+<path d="M746 133L746 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="746" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">8</text>
+<path d="M875 133L875 237" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="875" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">10</text>
+<text x="36" y="165" font-size="20" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">P0</text>
+<path d="M265.14 158L838.09 158" fill="none" stroke="var(--pale)" stroke-width="5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="838.09" cy="158" r="8" fill="var(--d)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="853.09" y="165" font-size="19" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">9.428</text>
+<circle cx="265.14" cy="158" r="8" fill="var(--p)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="250.14" y="165" font-size="19" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">0.545</text>
+<text x="36" y="218" font-size="20" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">P1</text>
+<path d="M260.71 211L845.23 211" fill="none" stroke="var(--pale)" stroke-width="5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="845.23" cy="211" r="8" fill="var(--d)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="860.23" y="218" font-size="19" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">9.538</text>
+<circle cx="260.71" cy="211" r="8" fill="var(--p)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="245.71" y="218" font-size="19" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">0.476</text>
+<text x="35" y="280" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">v4 启用 C2 补热。首步新增编译从每 TP 两次降至零，图中未计入客户端和网络等待。</text>
+</svg>

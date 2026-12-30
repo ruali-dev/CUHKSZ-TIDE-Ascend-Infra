@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="356" viewBox="0 0 1040 356" role="img" aria-labelledby="title desc">
+<title id="title">Engram 加载流水线</title><desc id="desc">普通片与两张表的读取在 v6 中重叠执行。前两行统计 load_model。第三行先将每个 rank 的两表前台时间相加，再取中位数。各行不可累加。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="354" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">Engram 加载流水线</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">32 个 Worker  ·  秒</text>
+<text x="35" y="88" font-size="18" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">普通片与两张表的读取在 v6 中重叠执行</text>
+<circle cx="764" cy="82" r="6" fill="var(--d)" stroke="none" stroke-width="1"/>
+<text x="778" y="89" font-size="18" font-weight="600" text-anchor="start" fill="var(--d)" letter-spacing="0">v5</text>
+<circle cx="914" cy="82" r="6" fill="var(--p)" stroke="none" stroke-width="1"/>
+<text x="928" y="89" font-size="18" font-weight="600" text-anchor="start" fill="var(--p)" letter-spacing="0">v6</text>
+<path d="M230 133L230 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="230" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">0</text>
+<path d="M347.27 133L347.27 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="347.27" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">100</text>
+<path d="M464.55 133L464.55 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="464.55" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">200</text>
+<path d="M581.82 133L581.82 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="581.82" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">300</text>
+<path d="M699.09 133L699.09 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="699.09" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">400</text>
+<path d="M816.36 133L816.36 290" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="816.36" y="123" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">500</text>
+<text x="36" y="165" font-size="20" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">加载中位数</text>
+<path d="M643.64 158L786.36 158" fill="none" stroke="var(--pale)" stroke-width="5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="786.36" cy="158" r="8" fill="var(--d)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="801.36" y="165" font-size="19" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">474.42</text>
+<circle cx="643.64" cy="158" r="8" fill="var(--p)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="628.64" y="165" font-size="19" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">352.71</text>
+<text x="36" y="218" font-size="20" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">最慢 Worker</text>
+<path d="M681.43 211L821.34 211" fill="none" stroke="var(--pale)" stroke-width="5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="821.34" cy="211" r="8" fill="var(--d)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="836.34" y="218" font-size="19" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">504.25</text>
+<circle cx="681.43" cy="211" r="8" fill="var(--p)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="666.43" y="218" font-size="19" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">384.94</text>
+<text x="36" y="271" font-size="20" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">两表前台中位数</text>
+<path d="M290.45 264L531.88 264" fill="none" stroke="var(--pale)" stroke-width="5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="531.88" cy="264" r="8" fill="var(--d)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="546.88" y="271" font-size="19" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">257.42</text>
+<circle cx="290.45" cy="264" r="8" fill="var(--p)" stroke="var(--panel)" stroke-width="2"/>
+<text class="mono" x="275.45" y="271" font-size="19" font-weight="700" text-anchor="end" fill="var(--p)" letter-spacing="0">51.54</text>
+<text x="35" y="333" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">前两行统计 load_model。第三行先将每个 rank 的两表前台时间相加，再取中位数。各行不可累加。</text>
+</svg>

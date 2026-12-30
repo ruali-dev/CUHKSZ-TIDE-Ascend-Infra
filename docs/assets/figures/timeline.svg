@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="495" viewBox="0 0 1040 495" role="img" aria-labelledby="title desc">
+<title id="title">工程演进时间线</title><desc id="desc">两天使用相同的小时刻度。圆点为服务配置创建，菱形为部署事件。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="493" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">第一阶段工程演进</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">2026 年 12 月   ·   北京时间</text>
+<text class="mono" x="35" y="90" font-size="21" font-weight="700" text-anchor="start" fill="var(--p)" letter-spacing="0">12 / 29</text>
+<path d="M65 156L975 156" fill="none" stroke="var(--pale)" stroke-width="3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 151L65 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="65" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">10:00</text>
+<path d="M135 151L135 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="135" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">11:00</text>
+<path d="M205 151L205 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="205" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">12:00</text>
+<path d="M275 151L275 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="275" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">13:00</text>
+<path d="M345 151L345 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="345" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">14:00</text>
+<path d="M415 151L415 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="415" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">15:00</text>
+<path d="M485 151L485 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="485" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">16:00</text>
+<path d="M555 151L555 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="555" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">17:00</text>
+<path d="M625 151L625 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="625" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">18:00</text>
+<path d="M695 151L695 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="695" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">19:00</text>
+<path d="M765 151L765 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="765" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">20:00</text>
+<path d="M835 151L835 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="835" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">21:00</text>
+<path d="M905 151L905 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="905" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">22:00</text>
+<path d="M975 151L975 161" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="975" y="245" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">23:00</text>
+<text class="mono" x="35" y="294" font-size="21" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">12 / 30</text>
+<path d="M65 360L975 360" fill="none" stroke="var(--pale)" stroke-width="3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M65 355L65 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="65" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">10:00</text>
+<path d="M135 355L135 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="135" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">11:00</text>
+<path d="M205 355L205 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="205" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">12:00</text>
+<path d="M275 355L275 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="275" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">13:00</text>
+<path d="M345 355L345 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="345" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">14:00</text>
+<path d="M415 355L415 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="415" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">15:00</text>
+<path d="M485 355L485 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="485" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">16:00</text>
+<path d="M555 355L555 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="555" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">17:00</text>
+<path d="M625 355L625 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="625" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">18:00</text>
+<path d="M695 355L695 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="695" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">19:00</text>
+<path d="M765 355L765 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="765" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">20:00</text>
+<path d="M835 355L835 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="835" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">21:00</text>
+<path d="M905 355L905 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="905" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">22:00</text>
+<path d="M975 355L975 365" fill="none" stroke="var(--sub)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="975" y="449" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">23:00</text>
+<path d="M34 266L1006 266" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302.79 156v-11L291 126" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="302.79" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="291" y="117" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v2 · Worker</text>
+<path d="M440.34 156v11L402 186" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="440.34" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="402" y="207" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v3 · 追踪</text>
+<path d="M507.83 156v-11L460 126" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="507.83" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="460" y="117" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v4 · C2</text>
+<path d="M573.65 156v11L519 186" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="573.65" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="519" y="207" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v5 · EP</text>
+<path d="M621.44 156v-11L581 126" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="621.44" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="581" y="117" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v6 · 读表</text>
+<path d="M669.16 156v11L636 186" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="669.16" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="636" y="207" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v7 · 并行</text>
+<path d="M741.45 156v-11L711 126" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="741.45" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="711" y="117" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v8 · 预读</text>
+<path d="M881.32 156v11L869 186" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="881.32" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="869" y="207" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v9 · K5</text>
+<path d="M968.47 156v-11L950 126" fill="none" stroke="var(--p)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="968.47" cy="156" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="950" y="117" font-size="18" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">v10 · 亲和</text>
+<path d="M92.77 360v11L98 390" fill="none" stroke="var(--d)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="92.77" cy="360" r="6" fill="var(--d)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="98" y="411" font-size="18" font-weight="650" text-anchor="middle" fill="var(--d)" letter-spacing="0">v11 · K4</text>
+<path d="M208.99 360v-11L195 330" fill="none" stroke="var(--d)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="208.99" cy="360" r="6" fill="var(--d)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="195" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--d)" letter-spacing="0">diag 1</text>
+<path d="M262.3 360v11L282 390" fill="none" stroke="var(--d)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="262.3" cy="360" r="6" fill="var(--d)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="282" y="411" font-size="18" font-weight="650" text-anchor="middle" fill="var(--d)" letter-spacing="0">diag 2</text>
+<path d="M461.39 360v-11L435 330" fill="none" stroke="var(--d)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="461.39" cy="360" r="6" fill="var(--d)" stroke="var(--panel)" stroke-width="1.5"/>
+<text x="435" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--d)" letter-spacing="0">v12 · K5</text>
+<path d="M91.52 156v11L124 186" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M83.52 156l8 -8 8 8 -8 8Z" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="124" y="207" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" letter-spacing="0">原生 PD 启动</text>
+<path d="M562.72 360v11L553 390" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M554.72 360l8 -8 8 8 -8 8Z" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="553" y="411" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" letter-spacing="0">R3 就绪</text>
+<rect x="610.73" y="353" width="210.54" height="14" rx="7" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="716" y="322" font-size="19" font-weight="650" text-anchor="middle" fill="var(--p)" letter-spacing="0">Coding Agent 实战</text>
+<text class="mono" x="716" y="407" font-size="17" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">17:47 – 20:48</text>
+<circle cx="43" cy="472" r="6" fill="var(--p)" stroke="none" stroke-width="1"/>
+<text x="60" y="478" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">服务配置创建</text>
+<path d="M240 472l7 -7 7 7 -7 7Z" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.3" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="265" y="478" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">部署事件</text>
+<text x="1005" y="478" font-size="17" font-weight="400" text-anchor="end" fill="var(--sub)" letter-spacing="0">两天使用相同的小时刻度，省略夜间时段</text>
+</svg>

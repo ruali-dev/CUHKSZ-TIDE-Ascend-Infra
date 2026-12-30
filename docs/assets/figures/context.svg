@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="356" viewBox="0 0 1040 356" role="img" aria-labelledby="title desc">
+<title id="title">长上下文检索</title><desc id="desc">每条输入对应三处目标位置。右侧独立显示客户端首输出延迟。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="354" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">长上下文检索</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">v11 K4   ·   1M 上限</text>
+<text x="35" y="103" font-size="18" font-weight="600" text-anchor="start" fill="var(--sub)" letter-spacing="0">输入 token</text>
+<text x="210" y="103" font-size="18" font-weight="600" text-anchor="start" fill="var(--sub)" letter-spacing="0">目标位置  /  全部输入</text>
+<text x="723" y="103" font-size="18" font-weight="600" text-anchor="start" fill="var(--sub)" letter-spacing="0">TTFT（秒）</text>
+<path d="M692 81L692 293" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="35" y="151" font-size="21" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">262,144</text>
+<rect x="210" y="136" width="440" height="16" rx="4" fill="var(--faint)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="210" y="136" width="110" height="16" rx="4" fill="var(--pfill)" stroke="var(--p)" stroke-width="1" opacity="1"/>
+<circle cx="215.5" cy="144" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="264.98" cy="144" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="314.46" cy="144" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<rect x="723" y="136" width="180" height="16" rx="4" fill="var(--dfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="723" y="136" width="26.57" height="16" rx="4" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="1004" y="151" font-size="19" font-weight="600" text-anchor="end" fill="var(--d)" letter-spacing="0">73.805</text>
+<text class="mono" x="35" y="196" font-size="21" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">524,288</text>
+<rect x="210" y="181" width="440" height="16" rx="4" fill="var(--faint)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="210" y="181" width="220" height="16" rx="4" fill="var(--pfill)" stroke="var(--p)" stroke-width="1" opacity="1"/>
+<circle cx="221.01" cy="189" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="319.98" cy="189" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="418.94" cy="189" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<rect x="723" y="181" width="180" height="16" rx="4" fill="var(--dfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="723" y="181" width="62.72" height="16" rx="4" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="1004" y="196" font-size="19" font-weight="600" text-anchor="end" fill="var(--d)" letter-spacing="0">174.222</text>
+<text class="mono" x="35" y="241" font-size="21" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">786,432</text>
+<rect x="210" y="226" width="440" height="16" rx="4" fill="var(--faint)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="210" y="226" width="330" height="16" rx="4" fill="var(--pfill)" stroke="var(--p)" stroke-width="1" opacity="1"/>
+<circle cx="226.53" cy="234" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="374.98" cy="234" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="523.45" cy="234" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<rect x="723" y="226" width="180" height="16" rx="4" fill="var(--dfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="723" y="226" width="109.3" height="16" rx="4" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="1004" y="241" font-size="19" font-weight="600" text-anchor="end" fill="var(--d)" letter-spacing="0">303.605</text>
+<text class="mono" x="35" y="286" font-size="21" font-weight="600" text-anchor="start" fill="var(--ink)" letter-spacing="0">1,048,064</text>
+<rect x="210" y="271" width="440" height="16" rx="4" fill="var(--faint)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="210" y="271" width="439.79" height="16" rx="4" fill="var(--pfill)" stroke="var(--p)" stroke-width="1" opacity="1"/>
+<circle cx="231.99" cy="279" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="429.87" cy="279" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<circle cx="627.76" cy="279" r="6" fill="var(--p)" stroke="var(--panel)" stroke-width="1"/>
+<rect x="723" y="271" width="180" height="16" rx="4" fill="var(--dfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="723" y="271" width="166.83" height="16" rx="4" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="1004" y="286" font-size="19" font-weight="600" text-anchor="end" fill="var(--d)" letter-spacing="0">463.420</text>
+<text x="35" y="330" font-size="17" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">每档 1 次，圆点为实际命中的目标。输入条满宽为 1,048,576 token，延迟条满宽为 500 秒。</text>
+</svg>

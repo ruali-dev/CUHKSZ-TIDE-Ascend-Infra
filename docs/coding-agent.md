@@ -15,13 +15,26 @@ DSH Lite 通过独立的本地网关接入四机 32 卡 Ascend 910B 上的 DeepS
 
 ## 实机截图
 
-以下原图来自本轮验收报告，点击可查看细节。四个项目计划在个人网站独立部署，当前尚未上线。
+以下原图来自本轮验收报告，点击可查看细节。
 
-| NEON BEATS · 16 步音序器与实时频谱 | 寻路实验室 · 同一地图的两条 78 步路径 |
-| --- | --- |
-| ![NEON BEATS 正在播放，右侧显示频谱和主输出](assets/agent/neon-beats.png) | ![A* 搜索 272 个节点，Dijkstra 搜索 436 个节点](assets/agent/pathfinder.png) |
-| **SINGULARITY · 黑洞与吸积盘参数** | **星渊协议 · 初始武器选择** |
-| ![SINGULARITY 运行画面与观测参数面板](assets/agent/singularity.png) | ![星渊协议起始画面与五种初始武器](assets/agent/astra-abyss.png) |
+<table>
+<tr>
+<th width="50%">SINGULARITY<br>黑洞模拟</th>
+<th width="50%">星渊协议<br>肉鸽射击</th>
+</tr>
+<tr>
+<td align="center"><a href="assets/agent/singularity.png"><img alt="黑洞、吸积盘与实时参数面板" src="assets/agent/singularity.png" width="100%"></a></td>
+<td align="center"><a href="assets/agent/astra-abyss.png"><img alt="星渊协议的武器选择界面" src="assets/agent/astra-abyss.png" width="100%"></a></td>
+</tr>
+<tr>
+<th>NEON BEATS<br>电子鼓机</th>
+<th>寻路实验室<br>算法可视化</th>
+</tr>
+<tr>
+<td align="center"><a href="assets/agent/neon-beats.png"><img alt="电子鼓机的 16 步音序器和频谱" src="assets/agent/neon-beats.png" width="100%"></a></td>
+<td align="center"><a href="assets/agent/pathfinder.png"><img alt="同一地图中 A* 与 Dijkstra 的搜索路径" src="assets/agent/pathfinder.png" width="100%"></a></td>
+</tr>
+</table>
 
 ## 可复算的结果
 
@@ -47,6 +60,10 @@ python -X utf8 -B -m unittest discover -s benchmark -p "test_*.py"
 [复算脚本](../benchmark/verify.py) 用 `(completion_tokens − 1) × 1000 / (last_output_ms − ttft_ms)` 求各请求均速。聚合时每条成功请求权重相同。工具参数可能先缓冲再集中交付，客户端的分块间隔不能直接解释为模型逐 token 延迟。
 
 ### 并发与吞吐
+
+![按入队记录重建在途曲线，展开七路输出的 25 秒采样](assets/figures/agent.svg)
+
+橙色区域表示统计吞吐下界的半小时。细线标出下图采样起点，蓝点为对应请求出现新输出的采样时刻。[时间线复算方法](figures.md#如何读图)
 
 - **在途峰值为 8**。该值包含等待响应、思考和生成中的请求，不能证明八路持续解码。
 - **同七条请求在五个连续的 5 秒区间内均有新输出**。用进度样本的末次有效输出时间，按相对区间起点的秒数分桶，左闭右开。第 102、111、158、171、176、177、178 条最终都成功。原始记录核对过七个不同亲和键，公开表只保留请求序号和样本偏移，不能独立重验键互异，也无法确认同一个服务端批次或七个独立子智能体。

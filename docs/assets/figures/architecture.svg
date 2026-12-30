@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="694" viewBox="0 0 1040 694" role="img" aria-labelledby="title desc">
+<title id="title">四机 32 卡的 PD 分离架构</title><desc id="desc">Router 分派请求。P 侧选择副本，D 侧从 P 拉取 KV，经 Router 流式返回。两侧独立组建 EP16。</desc>
+<style>
+svg{--bg:#f7f9fc;--panel:#ffffff;--ink:#132944;--sub:#485f77;--rule:#d7e0eb;
+--p:#007866;--pfill:#e1f4f0;--d:#4153be;--dfill:#eaeefd;--hot:#ac510e;--warm:#fff1e1;
+--pale:#c4d4e2;--faint:#edf2f7}
+@media(prefers-color-scheme:dark){
+svg{--bg:#101a2b;--panel:#17263b;--ink:#eff5ff;--sub:#b5c6dd;--rule:#36485f;
+--p:#5fe2c6;--pfill:#103b3d;--d:#a5b4ff;--dfill:#27345a;--hot:#ffbc78;--warm:#483226;
+--pale:#476484;--faint:#1d2d44}}
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",
+"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+</style>
+<rect x="1" y="1" width="1038" height="692" rx="18" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="34" y="29" width="6" height="26" rx="3" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="54" y="51" font-size="26" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">请求路由与 KV 交接</text>
+<text x="1005" y="50" font-size="18" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">4 × 8 Ascend 910B</text>
+<rect x="34" y="82" width="240" height="68" rx="12" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<text x="154" y="123" font-size="20" font-weight="600" text-anchor="middle" fill="var(--ink)" letter-spacing="0">Chat  /  Coding Agent</text>
+<rect x="393" y="82" width="254" height="68" rx="12" fill="var(--ink)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="520" y="124" font-size="26" font-weight="700" text-anchor="middle" fill="var(--bg)" letter-spacing="0">PD Router</text>
+<path d="M274 101L390 101" fill="none" stroke="var(--sub)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M383 96.2L391 101L383 105.8Z" fill="var(--sub)" stroke="var(--sub)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M390 132L276 132" fill="none" stroke="var(--sub)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M284 136.8L276 132L284 127.2Z" fill="var(--sub)" stroke="var(--sub)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="332" y="94" font-size="16" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">请求</text>
+<text class="mono" x="332" y="122" font-size="16" font-weight="600" text-anchor="middle" fill="var(--sub)" letter-spacing="0">SSE</text>
+<text x="1004" y="109" font-size="19" font-weight="500" text-anchor="end" fill="var(--sub)" letter-spacing="0">每侧独立并行域</text>
+<text class="mono" x="1004" y="139" font-size="24" font-weight="700" text-anchor="end" fill="var(--ink)" letter-spacing="0">DP2 × TP8  /  EP16</text>
+<path d="M430 150V163Q430 171 422 171H214Q206 171 206 179V234" fill="none" stroke="var(--p)" stroke-width="2.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M210.8 226L206 234L201.2 226Z" fill="var(--p)" stroke="var(--p)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M234 234V208Q234 200 242 200H459Q467 200 467 192V152" fill="none" stroke="var(--p)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M462.2 160L467 152L471.8 160Z" fill="var(--p)" stroke="var(--p)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="318" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="var(--p)" letter-spacing="0">① 预填充</text>
+<text x="350.5" y="221" font-size="17" font-weight="500" text-anchor="middle" fill="var(--p)" letter-spacing="0">KV 连接信息</text>
+<rect x="34" y="238" width="372" height="330" rx="15" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="35" y="239" width="370" height="85" rx="14" fill="var(--pfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="55" y="275" font-size="28" font-weight="700" text-anchor="start" fill="var(--p)" letter-spacing="0">Prefill</text>
+<text class="mono" x="384" y="273" font-size="19" font-weight="600" text-anchor="end" fill="var(--p)" letter-spacing="0">2 × 8 NPU</text>
+<text x="55" y="307" font-size="19" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">P 侧 API  ·  会话亲和与负载判断</text>
+<text class="mono" x="55" y="367" font-size="22" font-weight="700" text-anchor="start" fill="var(--p)" letter-spacing="0">P0</text>
+<text x="99" y="366" font-size="17" font-weight="500" text-anchor="start" fill="var(--sub)" letter-spacing="0">API + 引擎</text>
+<rect x="219" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="223" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="240" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="244" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="261" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="265" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="282" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="286" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="303" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="307" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="324" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="328" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="345" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="349" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="366" y="345" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="370" y="352" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="55" y="421" font-size="22" font-weight="700" text-anchor="start" fill="var(--p)" letter-spacing="0">P1</text>
+<text x="99" y="420" font-size="17" font-weight="500" text-anchor="start" fill="var(--sub)" letter-spacing="0">headless</text>
+<rect x="219" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="223" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="240" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="244" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="261" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="265" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="282" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="286" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="303" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="307" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="324" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="328" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="345" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="349" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="366" y="399" width="16" height="27" rx="3" fill="var(--pfill)" stroke="var(--p)" stroke-width="1.3" opacity="1"/>
+<rect x="370" y="406" width="8" height="13" rx="1.5" fill="var(--p)" stroke="none" stroke-width="1.5" opacity="1"/>
+<path d="M55 451L385 451" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="55" y="485" font-size="22" font-weight="600" text-anchor="start" fill="var(--p)" letter-spacing="0">LoadWorker</text>
+<text x="55" y="517" font-size="19" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">前缀复用  ·  分块 Prefill</text>
+<text x="55" y="545" font-size="18" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">C2 与 Indexer 进程内预热</text>
+<path d="M220 568L220 601" fill="none" stroke="var(--sub)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="220" cy="569" r="4" fill="var(--sub)" stroke="none" stroke-width="1"/>
+<path d="M610 150V163Q610 171 618 171H826Q834 171 834 179V234" fill="none" stroke="var(--d)" stroke-width="2.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M838.8 226L834 234L829.2 226Z" fill="var(--d)" stroke="var(--d)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M806 234V208Q806 200 798 200H581Q573 200 573 192V152" fill="none" stroke="var(--d)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M568.2 160L573 152L577.8 160Z" fill="var(--d)" stroke="var(--d)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="722" y="163" font-size="17" font-weight="600" text-anchor="middle" fill="var(--d)" letter-spacing="0">② 解码请求</text>
+<text x="689.5" y="221" font-size="17" font-weight="500" text-anchor="middle" fill="var(--d)" letter-spacing="0">SSE 输出</text>
+<rect x="634" y="238" width="372" height="330" rx="15" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<rect x="635" y="239" width="370" height="85" rx="14" fill="var(--dfill)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text x="655" y="275" font-size="28" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">Decode</text>
+<text class="mono" x="984" y="273" font-size="19" font-weight="600" text-anchor="end" fill="var(--d)" letter-spacing="0">2 × 8 NPU</text>
+<text x="655" y="307" font-size="19" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">D 侧 API  ·  目标验证与草稿生成</text>
+<text class="mono" x="655" y="367" font-size="22" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">D0</text>
+<text x="699" y="366" font-size="17" font-weight="500" text-anchor="start" fill="var(--sub)" letter-spacing="0">API + 引擎</text>
+<rect x="819" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="823" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="840" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="844" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="861" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="865" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="882" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="886" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="903" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="907" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="924" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="928" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="945" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="949" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="966" y="345" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="970" y="352" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<text class="mono" x="655" y="421" font-size="22" font-weight="700" text-anchor="start" fill="var(--d)" letter-spacing="0">D1</text>
+<text x="699" y="420" font-size="17" font-weight="500" text-anchor="start" fill="var(--sub)" letter-spacing="0">API + 引擎</text>
+<rect x="819" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="823" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="840" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="844" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="861" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="865" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="882" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="886" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="903" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="907" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="924" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="928" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="945" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="949" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<rect x="966" y="399" width="16" height="27" rx="3" fill="var(--dfill)" stroke="var(--d)" stroke-width="1.3" opacity="1"/>
+<rect x="970" y="406" width="8" height="13" rx="1.5" fill="var(--d)" stroke="none" stroke-width="1.5" opacity="1"/>
+<path d="M655 451L985 451" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text class="mono" x="655" y="485" font-size="22" font-weight="600" text-anchor="start" fill="var(--d)" letter-spacing="0">ExperimentalDWorker</text>
+<text x="655" y="517" font-size="19" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">DSpark 查询图  ·  旋转门控</text>
+<text x="655" y="545" font-size="18" font-weight="400" text-anchor="start" fill="var(--sub)" letter-spacing="0">SWA 槽位映射融合</text>
+<path d="M820 568L820 601" fill="none" stroke="var(--sub)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="820" cy="569" r="4" fill="var(--sub)" stroke="none" stroke-width="1"/>
+<text x="520" y="350" font-size="23" font-weight="700" text-anchor="middle" fill="var(--ink)" letter-spacing="0">Mooncake</text>
+<text x="520" y="380" font-size="18" font-weight="500" text-anchor="middle" fill="var(--sub)" letter-spacing="0">KV 数据</text>
+<path d="M406 393L619 393" fill="none" stroke="var(--p)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M406 400L619 400" fill="none" stroke="var(--p)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M406 407L619 407" fill="none" stroke="var(--p)" stroke-width="2" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M617 390.4L633 400L617 409.6Z" fill="var(--p)" stroke="var(--p)" stroke-width="1" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="520" y="438" font-size="18" font-weight="500" text-anchor="middle" fill="var(--ink)" letter-spacing="0">D 从选中的 P 拉取</text>
+<text x="520" y="465" font-size="17" font-weight="400" text-anchor="middle" fill="var(--sub)" letter-spacing="0">8 个 TP 并行</text>
+<rect x="34" y="600" width="972" height="68" rx="12" fill="var(--faint)" stroke="var(--rule)" stroke-width="1.5" opacity="1"/>
+<text x="57" y="642" font-size="21" font-weight="700" text-anchor="start" fill="var(--ink)" letter-spacing="0">两侧共享扩展</text>
+<path d="M211 616L211 652" fill="none" stroke="var(--rule)" stroke-width="1.5" opacity="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="237" y="642" font-size="19" font-weight="500" text-anchor="start" fill="var(--ink)" letter-spacing="0">自定义执行器     /     MoE 权重过滤     /     Engram 读表流水线     /     Triton 补热</text>
+</svg>

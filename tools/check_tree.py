@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from urllib.parse import unquote
+from xml.etree import ElementTree as ET
 
 import yaml
 
@@ -69,7 +70,17 @@ def main():
         name = p.relative_to(ROOT)
         if name.as_posix() in SCREENSHOTS:
             continue
-        if p.suffix not in {".md", ".py", ".txt", ".yaml", ".csv", ".json", ".sha256"} and p.name not in {".gitignore", ".gitattributes", "LICENSE", "NOTICE"}:
+        if p.suffix == ".svg" and name.parent.as_posix() == "docs/assets/figures":
+            tree = ET.parse(p)
+            allowed = {"svg", "g", "defs", "linearGradient", "stop", "clipPath", "rect",
+                       "path", "text", "circle", "title", "desc", "style"}
+            for node in tree.iter():
+                if (node.tag.split("}")[-1] not in allowed
+                        or any(k.lower().startswith("on") or k.endswith("href") for k in node.attrib)):
+                    errors.append(f"{name}: unexpected SVG element or attribute")
+            if re.search(r"@import|url\((?!#)|<!DOCTYPE", p.read_text("utf8"), re.I):
+                errors.append(f"{name}: external SVG dependency")
+        elif p.suffix not in {".md", ".py", ".txt", ".yaml", ".csv", ".json", ".sha256"} and p.name not in {".gitignore", ".gitattributes", "LICENSE", "NOTICE"}:
             errors.append(f"{name}: unreviewed type")
             continue
         text = p.read_text("utf-8")
@@ -84,7 +95,9 @@ def main():
             if re.search(rule, text):
                 errors.append(f"{name}: {label}")
         if p.suffix == ".md":
-            for target in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text):
+            targets = re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", text)
+            targets.extend(re.findall(r'<(?:img|a)\s+[^>]*?(?:src|href)="([^"]+)"', text))
+            for target in targets:
                 if target.startswith(("https://", "http://")):
                     continue
                 file, _, anchor = unquote(target).partition("#")

@@ -1,96 +1,125 @@
-# CUHKSZ-TIDE-Ascend-Infra
+![CUHKSZ-TIDE-Ascend-Infra · 四机 32 卡 Ascend 910B 分布式推理](docs/assets/figures/cover.svg)
+
+[系统架构](#系统架构) · [核心贡献](#核心技术贡献) · [性能](#性能实测) · [Agent 实战](#coding-agent-实战) · [快速开始](#快速开始) · [工程演进](#engineering-timeline) · [Roadmap](#roadmap)
 
 面向受限 Kubernetes 环境的昇腾大模型分布式推理部署与性能优化实践。涵盖多机 PD 分离、推理引擎定制、投机解码、算子优化、百万上下文、缓存感知调度及真实智能体工作负载验证。
 
-在香港中文大学（深圳）校内 TIDE 平台，四机 32 卡 Ascend 910B 运行 DeepSeek-V4.1-Flash-1214 W4A8。平台固定推理镜像，推理容器没有可用终端。项目将扩展组装成可直接导入的 Python 文件，通过服务配置整目录挂载，用 `--worker-cls`、自定义执行器和 ASGI 中间件接入原有推理流程。
+在香港中文大学（深圳）TIDE 平台上，四台八卡服务器运行 **DeepSeek-V4.1-Flash-1214 W4A8**。推理镜像固定，容器没有可用终端。通过服务配置挂载 Python 扩展，在 **vLLM / vLLM-Ascend** 中接入自定义 Worker、Triton 算子和会话调度，用 **Mooncake** 交接 KV。
 
-**第一阶段已完成实机验收。** 性能主线为 v12-alpha K5 1M Query R3，稳定回退为 v11 K4 1M。v12 K4 同代码对照仅完成离线验证。由 ruali 个人主导和维护，使用 GPT 与 Codex 辅助开发。项目不代表学校或 TIDE 平台官方发布。
+![三项独立实测。32K 单流持续解码 51.36 tok/s，最大检索输入 1,048,064 token，128K 同副本首次与重复平均首输出延迟 34.11 与 3.02 秒。](docs/assets/figures/highlights.svg)
 
-```mermaid
-flowchart LR
-    C[Chat / Coding Agent] --> R[PD Router]
-    R --> A[P 侧 API · 会话亲和]
-    subgraph P["Prefill · DP2 × TP8 · EP16"]
-        P0[P0 · 8 NPU]
-        P1[P1 · 8 NPU · headless]
-    end
-    A --> P0
-    A --> P1
-    P0 --> KV[Mooncake KV 交接]
-    P1 --> KV
-    subgraph D["Decode · DP2 × TP8 · EP16"]
-        D0[D0 · 8 NPU]
-        D1[D1 · 8 NPU]
-    end
-    R -->|调度解码| D
-    KV --> D0
-    KV --> D1
-    D -->|SSE| R
-    R -->|思考、正文、工具增量| C
-```
+第一阶段已完成四机验收。上图分别取自[单流回归](docs/benchmark.md#单流回归)、[百万检索](docs/benchmark.md#百万输入与历史重放)和[低负载亲和实验](docs/benchmark.md#亲和与前缀缓存)。[部署指南](docs/deployment.md) · [离线复算](#快速开始)
 
-## 实测结果
+## 系统架构
 
-| 场景 | 结果 | 证据和范围 |
-| --- | --- | --- |
-| 32K 单流持续解码 | **36.75 → 51.36 tok/s**，+39.76% | [v11 diag2 K4 与 R3 K5](docs/benchmark.md#单流回归)，每档各 4 条、输出 512 token，取中位数 |
-| 128K 单流持续解码 | **36.27 → 49.63 tok/s**，+36.84% | [逐请求表](benchmark/data/regression.csv)，两档均为整套改动的联合结果 |
-| 百万上下文 | **1,048,064 输入 + 284 输出** | [v11 K4 分档检索](docs/benchmark.md#百万输入与历史重放)，四档 12/12 个位置正确，最大输入首次 TTFT 463.42 s |
-| 128K 同副本复用 | 平均 TTFT **34.11 → 3.02 s** | [v10 亲和专项](docs/benchmark.md#亲和与前缀缓存)，两个 P 各一次首次、一次重复，未做开关消融 |
-| 冷启动 | v8 非投机 256K 平均 **595.33 s**，R3 投机 1M **792 s** | [就绪记录](evidence/startup.json)，计算 Pod 创建至最后计算侧 API 就绪，分别为三轮和一轮 |
-| Coding Agent | **4 个项目交付**，496/505 条入队请求正常结束 | [约三小时实战](docs/coding-agent.md)，七路连续 25 秒有新输出，繁忙半小时聚合下界 154.71 tok/s，全程交付 83.50 tok/s |
+![四机 PD 拓扑。Router 分派请求，两个 Prefill 副本负责上下文计算，Decode 通过 Mooncake 拉取 KV 并流式返回。](docs/assets/figures/architecture.svg)
 
-1M 指输入与生成合计的上限 1,048,576。R3 受控单流回归覆盖至 128K，前 14 条在思考阶段达到生成预算。实际编程负载含工具等待和人工恢复，最大单次输入为 451,891。服务端前缀命中率需用 P 侧计数确认，网关估算单列。
+每侧 **DP2 × TP8、EP16**。张量并行留在单机，专家并行跨同侧两机。P0 的 API 根据会话和负载选择 P 副本，P1 以 headless 模式参与。D 侧独立调度，八个 TP 并行拉取选中副本的 KV。命中 P 侧前缀能省去重复计算，跨机传输仍可能发生。
 
-## Engineering Timeline
+[请求时序与降级策略](docs/architecture.md) · [平台配置模板](configs/platform.yaml) · [部署与回退](docs/deployment.md)
 
-2026 年 12 月 29–30 日，北京时间。下表按工程里程碑分段，配置创建、服务就绪和验收分别计时。
+## 核心技术贡献
 
-| 阶段 | 改变方案的实测结果 |
-| --- | --- |
-| 12 月 29 日上午 · 原生 PD | 16 卡试部署暴露并行度与连接器配置不一致。四机两侧统一 DP2 × TP8 后，流式 Chat 跑通 |
-| 午后 · v2–v4 | 通过挂载的自定义 Worker 定位 Triton 冷编译。C2 补热后，两个 P 副本的首次短问首步 CPU 调用中位数均从约 9.5 s 降至 0.55 s 以内 |
-| 傍晚 · v5–v8 | 提前过滤专家权重、重叠读表、并行启动 Worker。v8 非投机 256K 三轮启动平均 595.33 s |
-| 晚间 · v9–v10 | 分开验证 DSpark K5、投机路径补热与会话亲和。低负载下，18 条带会话键的请求全部落到预期 P 副本 |
-| 12 月 30 日上午至中午 · v11 | K4 完成百万输入检索。两轮诊断修正草稿前向漏计，定位查询前向与 SWA 元数据开销 |
-| 下午至晚间 · v12-alpha 与实战 | 查询图两轮启动自检失败，R3 就绪后 32K 单流达到 51.36 tok/s。随后完成约三小时的 Coding Agent 验收 |
+**固定镜像下扩展推理引擎**\
+把模块化源码[组装为可挂载文件](build_tools/stage.py)，借助 Python 命名空间包和 `--worker-cls` 接入[自定义执行器](src/ds41_engram_v11/fast_executor.py)与 [Worker](src/ds41_engram_v11/load_worker.py)。两端共用一份七文件目录，不需要在容器内安装软件。[扩展点与生命周期](docs/architecture.md#固定镜像内的扩展点)
 
-[查看 13 份服务配置的创建时间、失败复盘与版本取舍](docs/evolution.md)
+**把权重加载的等待移出关键路径**\
+按 EP 布局在取张量之前[过滤非本地专家辅助权重](src/ds41_engram_v11/load_probe.py)，每个 rank 少处理 129,600 个键。让[两张 Engram 大表](src/ds41_engram_v11/engram_pipeline.py)与普通片并行加载，最慢 Worker 的加载时间从 504.25 降到 384.94 秒。[读表流水线](docs/optimizations.md#2-把-engram-读表移出前台关键路径)
+
+**定位偶发的首问停顿**\
+按副本、TP 和调度形状[跟踪编译与加载](src/ds41_engram_v11/diagnostic_worker.py)，在实际进程内用独立缓冲[补热 C2](src/ds41_engram_v11/c2_probe.py)。两个 P 副本首次短问的 Worker 首步 CPU 调用中位数均从约 9.5 秒降至 0.55 秒以内。[冷编译诊断](docs/optimizations.md#4-从偶发十秒首步定位到-triton-特化)
+
+**缩短投机解码周期**\
+为活跃和空闲 DP 分别捕获 [DSpark 查询图](src/port030/query.py)，接入[旋转 Engram 门控](src/port030/gate/)和 [SWA 槽位映射融合](src/port030/swa/)。32K 单流每轮产出几乎不变，主机周期中位数从 77.755 降至 55.670 ms。[执行路径与边界](docs/optimizations.md#5-缩短-dspark-的每轮周期)
+
+**让长历史回到已有前缀的副本**\
+[会话亲和中间件](src/ds41_engram_v11/affinity.py)在负载允许时提示本地 DP 调度，过载时交回原生策略。低负载专项中 18 条请求都落到预期副本。[按引擎采集的计数](src/monitor/)用于区分前缀匹配与实际命中。[亲和与前缀缓存](docs/benchmark.md#亲和与前缀缓存)
+
+## 性能实测
+
+![八组配置的单流持续解码速率。每个点对应一次请求，菱形为每档四次的中位数。](docs/assets/figures/decode.svg)
+
+32K 输入的持续解码中位数从 **36.75 提高到 51.36 tok/s**（+39.76%），128K 从 **36.27 提高到 49.63 tok/s**（+36.84%）。两组对照同为 1M 上限，基线为 K4 诊断版，优化版为 K5 查询图方案。草稿宽度、图、算子和诊断开销同时变化，这是联合收益。回归中前 14 条请求在思考阶段达到生成预算，长文生成质量仍需另测。
+
+- **上下文容量**　1M 为输入和生成合计 1,048,576 token。百万检索由稳定回退版完成，四档共 12/12 个位置正确。最大一条生成 284 token，首输出延迟（TTFT）为 463.42 秒。查询图方案的受控单流测试覆盖至 128K。
+- **前缀复用**　128K 输入在两个 P 各测一对首次和重复请求，平均首输出延迟从 **34.11 降至 3.02 秒**，未做亲和开关消融。另一次回归中，128K 同 P 重复请求的服务端计数命中率为 99.90%。
+- **服务启动**　从计算 Pod 创建到最后一个计算侧 API 就绪，非投机 256K 三轮平均 595.33 秒，投机 1M 查询图配置单轮 792 秒。两个配置的启动工作量不同。
+
+[测试方法与完整数据](docs/benchmark.md) · [逐请求结果](benchmark/data/regression.csv) · [启动与加载记录](evidence/) · [图表生成方法](docs/figures.md)
+
+## Coding Agent 实战
+
+DSH Lite 通过本地网关执行多轮工具调用与并发编程任务。约三小时内交付四个项目，最大单次输入 **451,891 token**。下图来自实机验收记录。
+
+<table>
+<tr>
+<th width="50%">SINGULARITY<br>黑洞模拟</th>
+<th width="50%">星渊协议<br>肉鸽射击</th>
+</tr>
+<tr>
+<td align="center"><a href="docs/assets/agent/singularity.png"><img alt="黑洞、吸积盘与实时参数面板" src="docs/assets/agent/singularity.png" width="100%"></a></td>
+<td align="center"><a href="docs/assets/agent/astra-abyss.png"><img alt="星渊协议的武器选择界面" src="docs/assets/agent/astra-abyss.png" width="100%"></a></td>
+</tr>
+<tr>
+<th>NEON BEATS<br>电子鼓机</th>
+<th>寻路实验室<br>算法可视化</th>
+</tr>
+<tr>
+<td align="center"><a href="docs/assets/agent/neon-beats.png"><img alt="电子鼓机的 16 步音序器和频谱" src="docs/assets/agent/neon-beats.png" width="100%"></a></td>
+<td align="center"><a href="docs/assets/agent/pathfinder.png"><img alt="同一地图中 A* 与 Dijkstra 的搜索路径" src="docs/assets/agent/pathfinder.png" width="100%"></a></td>
+</tr>
+</table>
+
+![约三小时的在途请求数。下方展开 25 秒的七路新输出采样，每行对应一个请求。](docs/assets/figures/agent.svg)
+
+在途峰值为 **8**。橙线处放大的 25 秒内，**7 条请求**在每个 5 秒区间都有新输出。蓝点表示采样观察到新的输出，无法据此还原逐秒 token 数。
+
+前 505 条入队请求中，496 条正常结束，457 条以工具调用结束。繁忙半小时聚合吞吐下界为 **154.71 tok/s**。计入等待、人工恢复和一次网关重启，全程交付 904,127 token，平均 **83.50 tok/s**。
+
+[接入流程与四项交付](docs/coding-agent.md) · [失败与恢复](docs/coding-agent.md#失败与恢复) · [脱敏请求表](benchmark/data/agent.csv)
 
 ## 快速开始
 
-从仓库根目录复核历史数据。以下三条仅需 Python 标准库，不读取私有日志或访问服务。
+**离线复算**　使用 Python 3.10+，从仓库根目录运行。以下命令只读本地数据。另见[生成评测计划](benchmark/README.md)。
 
 ```sh
-python -B -X utf8 evidence/verify.py
-python -B -X utf8 benchmark/verify.py
-python -B -X utf8 benchmark/runner.py plan --suite tools
+python evidence/verify.py
+python benchmark/verify.py
 ```
 
-使用 **CPython 3.12、标准 zlib 和 PyYAML** 重建三套部署包。构建不需要 NPU、模型、上游源码或历史 ZIP。
+**构建部署包**　使用 CPython 3.12、标准 zlib 和 PyYAML。构建无需 NPU、模型权重、上游源码或历史 ZIP。
 
 ```sh
 python -m pip install -r requirements.txt
-python -B -X utf8 build_tools/build.py
-python -B -X utf8 build_tools/build.py --verify
-python -B -X utf8 tools/preflight.py v12-k5
+python build_tools/build.py
+python build_tools/build.py --verify
+python tools/preflight.py v12-k5
 ```
 
-输出在 `dist/`。对外分发请生成[附带许可证和第三方声明的完整包](docs/validation.md#带许可声明的独立分发包)。预检打印待上传的七个文件和平台表单示例，不会部署。按[部署指南](docs/deployment.md)补齐镜像、模型卷、网络与角色配置。需要新的实测时先阅读[评测入口](benchmark/README.md)，只有显式选择 `send` 才会发送请求。
+产物位于 `dist/`。预检只列出挂载文件和表单示例。`v12-k5` 对应性能主线 v12-alpha K5 1M Query R3，`v11-k4` 为已验证百万检索的稳定回退。`v12-k4` 仅作离线对照。
 
-## 工程导航
+[部署指南](docs/deployment.md) · [版本选择与已知限制](docs/versions.md) · [构建校验与发行包](docs/validation.md) · [运行 Benchmark](benchmark/README.md)
 
-| 想了解的问题 | 入口 |
-| --- | --- |
-| P/D 如何分组、路由和传输 KV | [架构与请求时序](docs/architecture.md) |
-| 如何在固定镜像上挂载、验收、降级和回退 | [部署指南](docs/deployment.md) · [平台表单](configs/platform.yaml) |
-| 为何首问偶发停顿，怎样减少读表等待与每轮开销 | [性能优化](docs/optimizations.md) · [加载与预热](src/ds41_engram_v11/) · [解码扩展](src/port030/) |
-| 如何检查八版回归、百万检索和缓存命中 | [Benchmark](docs/benchmark.md) · [公开数据](benchmark/data/) |
-| 多轮工具调用和并发实际表现如何 | [Coding Agent 实战](docs/coding-agent.md) · [四项交付截图](docs/coding-agent.md#实机截图) |
-| 为什么保留两个 K4，查询图自检还有哪些盲区 | [版本演进与限制](docs/versions.md) |
-| 如何复现构建并核对实机产物 | [构建与验证](docs/validation.md) · [逐文件摘要](configs/reference.json) |
-| 哪些代码来自上游 | [第三方版权、许可与修改说明](THIRD_PARTY_NOTICES.md) |
+## Engineering Timeline
 
-## 许可与署名
+![第一阶段两天工程演进。13 份服务配置的创建时间与原生部署、R3 就绪、Agent 验收分别标记。](docs/assets/figures/timeline.svg)
 
-Copyright 2026 ruali。自主开发且有权授权的代码与文档采用 [Apache License 2.0](LICENSE)。上游代码保留各自版权，详见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、认证材料和独立应用工程不随库分发。
+**12 月 29 日**　原生四机 PD 跑通后，逐副本追踪揭示了 Triton 冷编译。补热解决短问停顿后，优化转向权重加载、进程启动、投机解码和会话亲和。
+
+**12 月 30 日**　完成百万检索。两轮诊断补齐了遗漏的草稿前向计时，随后两次查询图启动自检失败。第三轮通过结构检查和单流回归，再进入 Coding Agent 实战。
+
+[13 份服务配置、失败复盘与方案取舍](docs/evolution.md)
+
+## Roadmap
+
+以下是后续研究方向，尚未完成设备验证。
+
+- **16 卡 PD**　重算本地专家数、权重与 KV 预算，验证两机各八卡时的连接器拓扑。
+- **跨机通信**　分开量化 EP 集合通信、KV 拉取与排队，评估计算和传输重叠。
+- **单流解码**　固定诊断开销，分别验证草稿宽度、查询图和融合算子的收益，补齐百万检索与数值一致性测试。
+
+## 项目与许可
+
+由 **ruali** 个人维护，使用 GPT 与 Codex 辅助开发。项目记录在香港中文大学（深圳）TIDE 平台上的个人技术实践，不代表学校或平台官方发布。
+
+自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据及独立应用工程不随库分发。

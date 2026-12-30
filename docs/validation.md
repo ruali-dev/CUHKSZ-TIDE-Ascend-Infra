@@ -50,6 +50,7 @@ Windows，CPython 3.12.14，zlib 1.3.2，PyYAML 6.0.5。按 Git 索引导出独�
 ```sh
 python -m pip install -r requirements-test.txt
 python -B -X utf8 tools/check_tree.py
+python -B -X utf8 tools/figures/render.py --check
 python -B -X utf8 -m unittest discover -s tests
 python -B -X utf8 -m unittest discover -s benchmark
 ```
@@ -84,7 +85,7 @@ python -B -X utf8 tests/verify.py --k 5 --weights
 
 ## 公开树检查
 
-本地检查覆盖 Python 语法、相对链接与锚点、JSON 和 YAML 解析、许可全文、上游署名和四张验收截图的文件摘要。另对 Git 索引检查空白、绝对工作站路径、私网地址、常见凭据格式、真实请求标识和部署时间标记。校验只覆盖已审文件，外部 URL 没有逐条联网探测。忽略目录可能包含本地模型或上游测试缓存，不能把整个工作目录直接打包发布。
+[文档图表](figures.md)可以从仓库内的脱敏数据重新生成，使用上面的只读命令检查 SVG 是否同步。本地检查覆盖 Python 语法、相对链接与锚点、JSON 和 YAML 解析、许可全文、上游署名和四张验收截图的文件摘要。另对 Git 索引检查空白、绝对工作站路径、私网地址、常见凭据格式、真实请求标识和部署时间标记。校验只覆盖已审文件，外部 URL 没有逐条联网探测。忽略目录可能包含本地模型或上游测试缓存，不能把整个工作目录直接打包发布。
 
 ## 设备复验边界
 
