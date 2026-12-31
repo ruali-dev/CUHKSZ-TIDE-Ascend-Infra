@@ -54,7 +54,7 @@
 
 ## Coding Agent 实战
 
-DSH Lite 通过本地网关执行多轮工具调用与并发编程任务。约三小时内交付四个项目，最大单次输入 **451,891 token**。下图来自实机验收记录。[本地运行四个作品](examples/coding-agent/) · 星渊协议源码为 DeepSeek 桌面原版，在线版另含 Codex 后续移动端适配。
+DSH 通过本地网关执行多轮工具调用与并发编程任务。约三小时内交付四个项目，最大单次输入 **451,891 token**。下图来自实机验收记录。[本地运行四个作品](examples/coding-agent/) · 星渊协议源码为 DeepSeek 桌面原版，在线版另含 Codex 后续移动端适配。
 
 <table>
 <tr>
@@ -131,4 +131,4 @@ python tools/preflight.py v12-k5
 
 我负责制定技术目标、设计实验，在实测中发现异常并决定技术路线，同时负责算力调度、多 Agent 协调和最终验收。GPT 与 Codex 参与方案讨论、源码分析、实现和测试。
 
-除另有标注外，自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据、DSH Lite 和独立网关不随库分发。
+除另有标注外，自研且有权授权的代码和文档采用 [Apache License 2.0](LICENSE)。上游版权与修改说明见 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)。模型、镜像、原始日志、凭据、DSH 和独立网关不随库分发。

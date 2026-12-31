@@ -37,11 +37,11 @@ CUHKSZ-TIDE-Ascend-Infra 由 ruali 主导开发和维护，使用 GPT 与 Codex 
 | vLLM、vLLM-Ascend 0.30.0 | 权重迭代、ModelSlim、执行器、模型与图适配在运行时校验上游源码，并在限定范围内包装或重绑定。亲和策略参照 [DPLBAsyncMPClient](https://github.com/vllm-project/vllm/blob/v0.30.0/vllm/v1/engine/core_client.py) 计算负载，独立实现会话散列、阈值与回退。可选回放由使用者提供上游归档 |
 | PyTorch、torch_npu、Triton Ascend、Mooncake、CANN、驱动及其他 Python 依赖 | 通过环境提供或按依赖声明安装，仓库和部署包均不捆绑其发行件 |
 | DeepSeek-V4.1-Flash-1214 W4A8 | 仅提供校验清单、布局约束与调用方法。权重、配置原件、分词器和镜像均由使用者按各自许可取得 |
-| DSH Lite 与独立网关 | 仅记录接口、合成示例和脱敏结果，未分发客户端、网关或用户对话 |
+| DSH 与独立网关 | 仅记录接口、合成示例和脱敏结果，未分发客户端、网关或用户对话 |
 
 ## Coding Agent 实战项目
 
-[四个作品](examples/coding-agent/)由 DeepSeek-V4.1-Flash-1214 W4A8 在 DSH Lite 实战中生成。收录桌面版星渊协议、NEON BEATS 和寻路实验室的原生 HTML、CSS 和 JavaScript，未引入外部游戏素材或音频采样。在线试玩的移动端适配未并入本仓库。
+[四个作品](examples/coding-agent/)由 DeepSeek-V4.1-Flash-1214 W4A8 在 DSH 实战中生成。收录桌面版星渊协议、NEON BEATS 和寻路实验室的原生 HTML、CSS 和 JavaScript，未引入外部游戏素材或音频采样。在线试玩的移动端适配未并入本仓库。
 
 SINGULARITY 保留原 [package.json](examples/coding-agent/singularity/package.json) 的 ISC 许可标记。下列组件由 npm 按[锁文件](examples/coding-agent/singularity/package-lock.json)安装，仓库不分发依赖目录、字体文件或构建产物。
 
